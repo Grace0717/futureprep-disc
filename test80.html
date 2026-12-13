@@ -830,7 +830,7 @@ function lineSVG(scores,opts){
     g+=`<line x1="${x0}" y1="${yv(v).toFixed(1)}" x2="${x1}" y2="${yv(v).toFixed(1)}" stroke="${v===60?'#B9A88A':'#E7DFD1'}" stroke-width="${v===60?1.2:.8}" ${v===60?'stroke-dasharray="5 4"':''}/>`;
     g+=`<text x="${x0-6}" y="${(yv(v)+3.4).toFixed(1)}" text-anchor="end" font-size="9" fill="#8C8474">${v}</text>`;
   });
-  g+=`<text x="${(x1+8).toFixed(1)}" y="${(yv(60)+3.6).toFixed(1)}" font-size="9.5" font-weight="700" fill="#8A6C33">평균 60</text>`;
+  g+=`<text x="${(x0+5).toFixed(1)}" y="${(yv(60)-5).toFixed(1)}" font-size="9" font-weight="700" fill="#8A6C33">평균 60</text>`;
   const vals=scores.map(v=>v===null?20:v);
   let path="";
   vals.forEach((v,i)=>{path+=(i?'L':'M')+xs[i].toFixed(1)+','+yv(v).toFixed(1)+' ';});
@@ -1103,7 +1103,7 @@ function drawCard(name,partName){
     g.setLineDash([]);
     g.fillStyle="#8C8474";g.font=`400 13px ${KR}`;g.textAlign="right";g.fillText(String(v),gx-10,yv(v)+4);g.textAlign="left";
   });
-  g.fillStyle="#8A6C33";g.font=`700 14px ${KR}`;g.fillText("평균 60",gx+gw+14,yv(60)+5);
+  g.fillStyle="#8A6C33";g.font=`700 14px ${KR}`;g.fillText("평균 60",gx+8,yv(60)-9);
   const xs=[0,1,2,3].map(i=>gx+gw*(i+0.5)/4);
   g.strokeStyle="#1D3B57";g.lineWidth=3;g.beginPath();
   xs.forEach((cx,i)=>{const v=x.scores[i]===null?20:x.scores[i];i?g.lineTo(cx,yv(v)):g.moveTo(cx,yv(v));});
@@ -1197,8 +1197,6 @@ function wrap(g,text,x,y,maxW,lh,maxLines){
 /* 인쇄(PDF) 시 접힌 섹션을 모두 펼쳐서 저장 */
 window.addEventListener("beforeprint",()=>{document.querySelectorAll("#result details").forEach(d=>{d.dataset.wasOpen=d.open?"1":"";d.open=true;});});
 window.addEventListener("afterprint",()=>{document.querySelectorAll("#result details").forEach(d=>{if(!d.dataset.wasOpen)d.open=false;});});
-
-
 
 /* ───────── 임시 검증 하네스 (라이브 점검용 · 배포 확인 후 삭제) ───────── */
 (function(){
