@@ -527,14 +527,7 @@ let stage=0, part="", RESULT=null, sent=false, sendState="idle";
 
 function rid(){const b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');}
 let responseId=rid();
-let saved=null;
-try{saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");}catch(e){saved=null;}
-if(saved&&/^[a-f0-9]{48}$/.test(saved.id||"")){
-  responseId=saved.id;
-  if(Array.isArray(saved.answers)&&saved.answers.length===40) saved.answers.forEach((v,i)=>{if(Number.isInteger(v)&&v>=0&&v<=5)answers[i]=v;});
-  if(saved.part) part=saved.part;
-  if(saved.name) $('#name').value=saved.name;
-}
+try{localStorage.removeItem(LS_KEY);}catch(e){}
 function persist(){
   try{localStorage.setItem(LS_KEY,JSON.stringify({id:responseId,name:$('#name').value.trim(),part,answers,at:Date.now()}));}catch(e){}
 }
@@ -563,19 +556,8 @@ $('#backToIntro').addEventListener('click',()=>show('intro'));
 $('#changePart').addEventListener('click',()=>show('intro'));
 $('#backFromQuiz').addEventListener('click',()=>{persist();show('intro');});
 
-/* 이어서 하기 */
-(function initResume(){
-  const n=answers.filter(v=>v!==null).length;
-  if(n>0&&part){
-    $('#resumeBox').hidden=false;
-    $('#resumeTxt').textContent=`${part} · ${n} / 40문항 응답 완료`;
-    $('#resumeBtn').addEventListener('click',()=>{
-      stage=Math.min(3,Math.floor(Math.max(0,answers.findIndex(v=>v===null)<0?39:answers.findIndex(v=>v===null))/10));
-      $('#quizPart').textContent=part;
-      show('quiz');renderStage();
-    });
-  }
-})();
+/* 새 링크 진입 시 항상 첫 화면부터 새로 시작 */
+$('#resumeBox').hidden=true;
 
 /* ================= 2. 성명·동의 ================= */
 $('#start').addEventListener('click',()=>{
