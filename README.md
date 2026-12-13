@@ -2,7 +2,7 @@
 
 분당우리교회 2부 찬양대 · 챔버 워크숍(2026. 12. 27.) 사전검사용 자기성찰 도구입니다.
 
-- 사이트: <https://grace0717.github.io/disc-profile/>
+- 사이트: <https://grace0717.github.io/futureprep-disc/>
 - 구성: `index.html` (단일 파일, 외부 CDN·폰트 의존 없음) · `apps-script/Code.gs` (구글 시트 집계)
 - 검사: CORE 40 · Pilot v3.1 — 4단계 × 10문항, 1~5점 + 0(판단하기 어렵다)
 - 결과: D/I/S/C 평균(5.0 만점), 주유형·보조 유형, 레이더 차트, 1080×1500 결과 카드 PNG, A4 인쇄
