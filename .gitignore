@@ -1,2 +1,5 @@
 tools/
 *.png
+deploy.sh
+subset.woff2
+subset_chars.txt
