@@ -828,9 +828,9 @@ function lineSVG(scores,opts){
   });
   [20,30,40,50,60,70,80,90,100].forEach(v=>{
     g+=`<line x1="${x0}" y1="${yv(v).toFixed(1)}" x2="${x1}" y2="${yv(v).toFixed(1)}" stroke="${v===60?'#B9A88A':'#E7DFD1'}" stroke-width="${v===60?1.2:.8}" ${v===60?'stroke-dasharray="5 4"':''}/>`;
-    g+=`<text x="${x0-6}" y="${(yv(v)+3.4).toFixed(1)}" text-anchor="end" font-size="9" fill="#8C8474">${v}</text>`;
+    g+=`<text x="${x0-6}" y="${(yv(v)+3.4).toFixed(1)}" text-anchor="end" font-size="9" ${v===60?'font-weight="700" fill="#8A6C33"':'fill="#8C8474"'}>${v}</text>`;
   });
-  g+=`<text x="${(x0+5).toFixed(1)}" y="${(yv(60)-5).toFixed(1)}" font-size="9" font-weight="700" fill="#8A6C33">평균 60</text>`;
+  g+=`<text x="${x0-6}" y="${(yv(60)-6).toFixed(1)}" text-anchor="end" font-size="7.5" font-weight="700" fill="#8A6C33">평균</text>`;
   const vals=scores.map(v=>v===null?20:v);
   let path="";
   vals.forEach((v,i)=>{path+=(i?'L':'M')+xs[i].toFixed(1)+','+yv(v).toFixed(1)+' ';});
@@ -1101,9 +1101,9 @@ function drawCard(name,partName){
     g.setLineDash(v===60?[7,5]:[]);
     g.beginPath();g.moveTo(gx,yv(v));g.lineTo(gx+gw,yv(v));g.stroke();
     g.setLineDash([]);
-    g.fillStyle="#8C8474";g.font=`400 13px ${KR}`;g.textAlign="right";g.fillText(String(v),gx-10,yv(v)+4);g.textAlign="left";
+    g.fillStyle=v===60?"#8A6C33":"#8C8474";g.font=v===60?`700 13px ${KR}`:`400 13px ${KR}`;g.textAlign="right";g.fillText(String(v),gx-10,yv(v)+4);g.textAlign="left";
   });
-  g.fillStyle="#8A6C33";g.font=`700 14px ${KR}`;g.fillText("평균 60",gx+8,yv(60)-9);
+  g.fillStyle="#8A6C33";g.font=`700 11px ${KR}`;g.textAlign="right";g.fillText("평균",gx-12,yv(60)-6);g.textAlign="left";
   const xs=[0,1,2,3].map(i=>gx+gw*(i+0.5)/4);
   g.strokeStyle="#1D3B57";g.lineWidth=3;g.beginPath();
   xs.forEach((cx,i)=>{const v=x.scores[i]===null?20:x.scores[i];i?g.lineTo(cx,yv(v)):g.moveTo(cx,yv(v));});
