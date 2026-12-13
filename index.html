@@ -1022,13 +1022,19 @@ function send(name,partName,research){
     submittedAt:new Date().toISOString()
   };
   const body=JSON.stringify(payload);
+  let serverSaid=null;
   fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body})
     .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text().then(t=>{try{return JSON.parse(t);}catch(e){return {};}});})
     .then(j=>{
-      if(j&&j.ok===false)throw new Error(j.error||'저장 실패');
+      if(j&&j.ok===false){serverSaid=j.error||'저장 실패';throw new Error(serverSaid);}
       sent=true;box.className='send ok';txt.innerHTML='결과가 집계 시트에 <b>저장되었습니다</b>.';
     })
-    .catch(err=>{
+    .catch(()=>{
+      if(serverSaid){
+        box.className='send err';
+        txt.innerHTML='집계 시트가 아직 <b>80문항 버전으로 갱신되지 않아</b> 저장하지 못했습니다. 결과는 화면과 저장한 이미지에 그대로 남아 있습니다.';
+        return;
+      }
       fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body})
         .then(()=>{sent=true;box.className='send ok';txt.innerHTML='결과를 전송했습니다. 시트에서 확인해 주세요.';})
         .catch(()=>{box.className='send err';txt.innerHTML='집계 전송에 실패했습니다. 결과는 화면과 저장한 이미지에 그대로 남아 있습니다.';});
