@@ -223,7 +223,8 @@ function doPost(e){
     if (!part) part = [track, org].filter(Boolean).join(' · ');
     if (!name || name.length > 80) throw Error('이름을 확인해 주세요.');
     if (!part || part.length > 120) throw Error('소속을 확인해 주세요.');
-    const isLegacy = LEGACY_PARTS.indexOf(part) >= 0;
+    /* 예전 4트랙 링크는 track 에 트랙명이, part 에 '트랙명 · 소속' 이 들어옵니다 — 둘 다 확인합니다. */
+    const isLegacy = LEGACY_PARTS.indexOf(part) >= 0 || LEGACY_PARTS.indexOf(track) >= 0;
     if (!isLegacy && WEB_TRACKS.indexOf(track) < 0 && WEB_TRACKS.indexOf(part) < 0)
       throw Error('대상 값이 올바르지 않습니다. 화면을 새로고침해 주세요.');
     /* 대상 구분: 새 2트랙 → 예전 4트랙 값 → 기본 adult 순으로 해석 */
