@@ -1,12 +1,12 @@
 /**
- * FuturePrep · CORE 80 (v4.0) — 구글 시트 집계용 Apps Script
- * 분당우리교회 2부 찬양대·챔버 워크숍 사전검사 (2026. 12. 27.)
+ * FuturePrep · IPRES Behavioral Profile · CORE 80 (v4.1) — 구글 시트 집계용 Apps Script
+ * 범용(고등학생·대학생·직장인·공동체) 검사 — https://grace0717.github.io/futureprep-disc/
  *
  * 사용 순서
- *  1. script.google.com → 새 프로젝트 → 이 파일 전체를 붙여 넣기
- *  2. setupSignature() 실행 (권한 승인) → 로그에 운영/연구 시트 URL이 찍힘
- *  3. 배포 → 새 배포 → 유형: 웹 앱 / 실행: 나 / 액세스: 모든 사용자 → 배포
- *  4. 웹 앱 URL(.../exec)을 index.html 의 CONFIG.ENDPOINT 에 붙여 넣기
+ *  1. script.google.com → 기존 프로젝트 열기 → 이 파일 전체를 붙여 넣기(덮어쓰기)
+ *  2. (처음 설치라면) setupSignature() 실행 → 로그에 운영/연구 시트 URL이 찍힘
+ *  3. 배포 → 배포 관리 → 편집(✏️) → 버전: 새 버전 → 배포  ※ 저장만으로는 반영되지 않습니다
+ *  4. 편집기에서 selfTestPost() 실행해 'PASS'가 나오면 새 대상 값까지 정상
  */
 
 const VERSION = "CORE 80 · v4.0";
@@ -102,7 +102,10 @@ const PROFILE = [
 ];
 const CHOICES = ['전혀 그렇지 않다','그렇지 않은 편이다','어느 쪽도 아니다','그런 편이다','매우 그렇다','판단하기 어렵다'];
 const POLICY = 'FP-PILOT-2026-12-v1';
-const WEB_PARTS = ['2부 찬양대','챔버','기타·스태프'];
+const WEB_TRACKS = ['고등학생 · 청소년','대학생 · 청년','직장인 · 일반 성인','공동체 · 교회 · 단체'];
+/* 예전(교회 워크숍 전용) 링크를 열어 둔 사람도 저장될 수 있게 남겨 둡니다. */
+const LEGACY_PARTS = ['2부 찬양대','챔버','기타·스태프'];
+const TRACK_AUDIENCE = {'고등학생 · 청소년':'teen','대학생 · 청년':'youth','직장인 · 일반 성인':'adult','공동체 · 교회 · 단체':'group'};
 const SHEET_RESP = '응답';
 const SHEET_HEAD = ['ID','제출','행사','버전','별칭','소속','대상','응답JSON','점수JSON','만료','동의버전','연구동의','연구철회코드'];
 
@@ -139,12 +142,12 @@ function setupSignature(){
 
 /* 웹앱(GitHub Pages) 전용 행사 행을 미리 만들고 싶을 때 한 번 실행 */
 function setupWebEvent(){
-  const key = 'BUNDANG-2026-12-27';
+  const key = 'FUTUREPREP-IPRES-CORE80';
   const b = book_();
   const sh = b.getSheetByName('행사설정');
   const v = sh.getDataRange().getDisplayValues();
   if (v.some(r => r[0] === key)) { Logger.log('이미 있음: ' + key); return; }
-  sh.appendRow([key,'분당우리교회 2부 찬양대·챔버 워크숍','','adult','2부 찬양대|챔버|기타·스태프',90,'futureprep.kr','OPEN','YES','YES',365,'YES']);
+  sh.appendRow([key,'FuturePrep IPRES Behavioral Profile','','adult',WEB_TRACKS.join('|'),90,'futureprep.kr','OPEN','YES','YES',365,'YES']);
   Logger.log('행사 행 추가: ' + key);
 }
 
@@ -184,7 +187,10 @@ function submitAssessment(p){
 /* ───────────────────────── GitHub Pages 웹앱용 JSON 엔드포인트 ───────────────────────── */
 /**
  * POST 본문(JSON, text/plain):
- * { key, id, version, policy, name, part, consent, research, answers[80], scores, lead, submittedAt }
+ * { key, id, version, policy, name, track, org, part, consent, research, answers[80], scores, lead, submittedAt }
+ *   track : 첫 화면에서 고른 대상(고등학생·청소년 / 대학생·청년 / 직장인·일반 성인 / 공동체·교회·단체)
+ *   org   : 소속·학교·단체명(선택)
+ *   part  : 시트 '소속' 칸에 넣을 값 — track 과 org 를 ' · '로 이어 보냅니다(없으면 서버에서 합칩니다)
  * 응답: { ok:true, id, saved:true, duplicate:bool, scores, n, lead, withdraw }
  */
 function doPost(e){
@@ -203,10 +209,16 @@ function doPost(e){
     if (p.consent !== true) throw Error('개인정보 수집·이용 동의가 필요합니다.');
 
     const name = String(p.name || '').trim();
-    const part = String(p.part || '').trim();
+    const track = String(p.track || '').trim();
+    const org = String(p.org || '').trim();
+    let part = String(p.part || '').trim();
+    if (!part) part = [track, org].filter(Boolean).join(' · ');
     if (!name || name.length > 80) throw Error('이름을 확인해 주세요.');
-    if (!part || part.length > 80) throw Error('소속을 확인해 주세요.');
-    if (WEB_PARTS.indexOf(part) < 0) throw Error('소속 값이 올바르지 않습니다.');
+    if (!part || part.length > 120) throw Error('소속을 확인해 주세요.');
+    const isLegacy = LEGACY_PARTS.indexOf(part) >= 0;
+    if (!isLegacy && WEB_TRACKS.indexOf(track) < 0 && WEB_TRACKS.indexOf(part) < 0)
+      throw Error('대상 값이 올바르지 않습니다. 화면을 새로고침해 주세요.');
+    const audience = isLegacy ? 'adult' : (TRACK_AUDIENCE[track] || TRACK_AUDIENCE[part] || 'adult');
 
     const id = String(p.id || '');
     if (!/^[a-f0-9]{48}$/.test(id)) throw Error('응답 ID 오류');
@@ -214,7 +226,7 @@ function doPost(e){
     /* 점수는 서버에서 다시 계산합니다(클라이언트 값은 신뢰하지 않음). */
     const x = score_(p.answers);
     const r = save_({
-      key, id, name, part, audience: 'adult', answers: p.answers,
+      key, id, name, part, audience, answers: p.answers,
       days: Number(props.getProperty('WEB_DAYS') || 90),
       researchAllowed: String(props.getProperty('RESEARCH_ALLOWED') || 'YES').toUpperCase() === 'YES',
       research: p.research === true, withdrawPrefix: false, policy: p.policy
@@ -282,7 +294,8 @@ function selfTestPost(){
   const answers = items_().map(x => x.t === 0 ? 5 : 1);
   const res = doPost({postData: {contents: JSON.stringify({
     key: 'SELFTEST', id: 'a'.repeat(48), version: VERSION, policy: POLICY,
-    name: '테스트', part: '기타·스태프', consent: true, research: false, answers
+    name: '테스트', track: '고등학생 · 청소년', org: '테스트고', part: '고등학생 · 청소년 · 테스트고',
+    consent: true, research: false, answers
   })}});
   const out = JSON.parse(res.getContent());
   if (!out.ok) throw Error('POST 실패: ' + out.error);
