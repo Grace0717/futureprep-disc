@@ -14,10 +14,10 @@ python3 tools/build_wp_embed.py
 - 검사 화면 높이에 맞춰 iframe 높이가 자동으로 늘어납니다(postMessage).
 - 넣는 곳: 워드프레스 편집화면 → 블록 추가 → **사용자 정의 HTML** → `iframe-snippet.html` 전체 붙여넣기
 - 필요하면 `src` 뒤에 대상을 지정할 수 있습니다.
-  - `?embed=1` (기본) · `?embed=1&track=group&group=분당우리교회%202부%20찬양대`
-  - `track`: `teen`(고등학생·청소년) · `youth`(대학생·청년) · `adult`(직장인·일반 성인) · `group`(공동체·교회·단체)
+  - `?embed=1` (기본) · `?embed=1&track=adult&group=분당우리교회%202부%20찬양대`
+  - `track`: `teen`(청소년) · `adult`(성인)
 - 버튼 한 번으로 참여하게 하려면 페이지에 아래처럼 링크를 걸어도 됩니다.
-  `<a href="https://grace0717.github.io/futureprep-disc/?track=group">IPRES 행동유형 검사 시작하기</a>`
+  `<a href="https://grace0717.github.io/futureprep-disc/?track=adult">IPRES 행동유형 검사 시작하기</a>`
 
 ## 2. 코드 직접 삽입 — `disc-page.html`
 
@@ -30,6 +30,6 @@ python3 tools/build_wp_embed.py
 
 ## 확인할 것
 
-- 모바일에서 4개 대상 카드가 한 줄에 하나씩, 80문항 응답 버튼이 눌리기 좋은 크기로 보이는지
+- 모바일에서 2개 대상 카드(청소년·성인)가 한 줄에 하나씩, 80문항 응답 버튼이 눌리기 좋은 크기로 보이는지
 - 결과지의 `futureprep.kr` CTA 버튼이 새 창으로 열리는지
 - 구글 시트(`응답` 탭)에 `대상 · 소속명` 이 함께 쌓이는지 — `Code.gs` 재배포 후 확인

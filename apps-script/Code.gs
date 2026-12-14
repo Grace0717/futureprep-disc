@@ -1,6 +1,6 @@
 /**
  * FuturePrep · IPRES Behavioral Profile · CORE 80 (v4.1) — 구글 시트 집계용 Apps Script
- * 범용(고등학생·대학생·직장인·공동체) 검사 — https://grace0717.github.io/futureprep-disc/
+ * 범용(청소년·성인) 검사 — https://grace0717.github.io/futureprep-disc/
  *
  * 사용 순서
  *  1. script.google.com → 기존 프로젝트 열기 → 이 파일 전체를 붙여 넣기(덮어쓰기)
@@ -102,10 +102,18 @@ const PROFILE = [
 ];
 const CHOICES = ['전혀 그렇지 않다','그렇지 않은 편이다','어느 쪽도 아니다','그런 편이다','매우 그렇다','판단하기 어렵다'];
 const POLICY = 'FP-PILOT-2026-12-v1';
-const WEB_TRACKS = ['고등학생 · 청소년','대학생 · 청년','직장인 · 일반 성인','공동체 · 교회 · 단체'];
-/* 예전(교회 워크숍 전용) 링크를 열어 둔 사람도 저장될 수 있게 남겨 둡니다. */
-const LEGACY_PARTS = ['2부 찬양대','챔버','기타·스태프'];
-const TRACK_AUDIENCE = {'고등학생 · 청소년':'teen','대학생 · 청년':'youth','직장인 · 일반 성인':'adult','공동체 · 교회 · 단체':'group'};
+const WEB_TRACKS = ['청소년','성인'];
+/*
+ * LEGACY_PARTS — 예전 링크·포스터로 들어온 응답도 저장되게 남겨 둡니다.
+ *   · old4 : 범용 개편 1차의 4트랙(고등학생·청소년 / 대학생·청년 / 직장인·일반 성인 / 공동체·교회·단체)
+ *   · church : 교회 워크숍 전용 소속 값(2부 찬양대 / 챔버 / 기타·스태프)
+ */
+const LEGACY_PARTS = ['고등학생 · 청소년','대학생 · 청년','직장인 · 일반 성인','공동체 · 교회 · 단체','2부 찬양대','챔버','기타·스태프'];
+const TRACK_AUDIENCE = {
+  '청소년':'teen', '성인':'adult',
+  /* 예전 4트랙 값 호환 */
+  '고등학생 · 청소년':'teen', '대학생 · 청년':'youth', '직장인 · 일반 성인':'adult', '공동체 · 교회 · 단체':'group'
+};
 const SHEET_RESP = '응답';
 const SHEET_HEAD = ['ID','제출','행사','버전','별칭','소속','대상','응답JSON','점수JSON','만료','동의버전','연구동의','연구철회코드'];
 
@@ -188,7 +196,7 @@ function submitAssessment(p){
 /**
  * POST 본문(JSON, text/plain):
  * { key, id, version, policy, name, track, org, part, consent, research, answers[80], scores, lead, submittedAt }
- *   track : 첫 화면에서 고른 대상(고등학생·청소년 / 대학생·청년 / 직장인·일반 성인 / 공동체·교회·단체)
+ *   track : 첫 화면에서 고른 대상(청소년 / 성인)
  *   org   : 소속·학교·단체명(선택)
  *   part  : 시트 '소속' 칸에 넣을 값 — track 과 org 를 ' · '로 이어 보냅니다(없으면 서버에서 합칩니다)
  * 응답: { ok:true, id, saved:true, duplicate:bool, scores, n, lead, withdraw }
@@ -218,7 +226,8 @@ function doPost(e){
     const isLegacy = LEGACY_PARTS.indexOf(part) >= 0;
     if (!isLegacy && WEB_TRACKS.indexOf(track) < 0 && WEB_TRACKS.indexOf(part) < 0)
       throw Error('대상 값이 올바르지 않습니다. 화면을 새로고침해 주세요.');
-    const audience = isLegacy ? 'adult' : (TRACK_AUDIENCE[track] || TRACK_AUDIENCE[part] || 'adult');
+    /* 대상 구분: 새 2트랙 → 예전 4트랙 값 → 기본 adult 순으로 해석 */
+    const audience = TRACK_AUDIENCE[track] || TRACK_AUDIENCE[part] || 'adult';
 
     const id = String(p.id || '');
     if (!/^[a-f0-9]{48}$/.test(id)) throw Error('응답 ID 오류');
@@ -294,7 +303,7 @@ function selfTestPost(){
   const answers = items_().map(x => x.t === 0 ? 5 : 1);
   const res = doPost({postData: {contents: JSON.stringify({
     key: 'SELFTEST', id: 'a'.repeat(48), version: VERSION, policy: POLICY,
-    name: '테스트', track: '고등학생 · 청소년', org: '테스트고', part: '고등학생 · 청소년 · 테스트고',
+    name: '테스트', track: '청소년', org: '테스트고', part: '청소년 · 테스트고',
     consent: true, research: false, answers
   })}});
   const out = JSON.parse(res.getContent());

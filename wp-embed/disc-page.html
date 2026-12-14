@@ -412,37 +412,23 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
     <p class="intro-note">지금 나에게 맞는 <b>대상</b>을 골라 주세요</p>
 
     <div class="groups">
-    <button class="group-card" type="button" data-part="고등학생 · 청소년" data-track="teen">
-      <div class="top"><span class="pill">HIGH SCHOOL / TEEN</span><span class="pill gold">학습·소통</span></div>
-      <span class="title">고등학생 · 청소년</span>
-      <span class="d">학업·진로·입시 성향 및 학습·소통 스타일 탐색</span>
+    <button class="group-card" type="button" data-part="청소년" data-track="teen">
+      <div class="top"><span class="pill">TEEN / YOUTH</span><span class="pill gold">학습·소통</span></div>
+      <span class="title">청소년</span>
+      <span class="d">중·고등학생 · 학업·진로·입시 성향 및 학습·소통 스타일 탐색</span>
       <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
 
-    <button class="group-card" type="button" data-part="대학생 · 청년" data-track="youth">
-      <div class="top"><span class="pill">UNIVERSITY / YOUTH</span><span class="pill gold">전공·협업</span></div>
-      <span class="title">대학생 · 청년</span>
-      <span class="d">전공·커리어·팀 프로젝트 협업 방식 탐색</span>
-      <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </button>
-
-    <button class="group-card" type="button" data-part="직장인 · 일반 성인" data-track="adult">
-      <div class="top"><span class="pill">ADULT / CAREER</span><span class="pill gold">일·리더십</span></div>
-      <span class="title">직장인 · 일반 성인</span>
-      <span class="d">일하는 방식·리더십·스트레스 관리 살펴보기</span>
-      <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </button>
-
-    <button class="group-card" type="button" data-part="공동체 · 교회 · 단체" data-track="group">
-      <div class="top"><span class="pill">GROUP / COMMUNITY</span><span class="pill gold">팀·워크숍</span></div>
-      <span class="title">공동체 · 교회 · 단체</span>
-      <span class="d">찬양대·앙상블·동아리·팀 워크숍에서의 나</span>
+    <button class="group-card" type="button" data-part="성인" data-track="adult">
+      <div class="top"><span class="pill">ADULT</span><span class="pill gold">일·관계</span></div>
+      <span class="title">성인</span>
+      <span class="d">대학생·직장인·학부모·일반 · 일하는 방식·관계·소통 스타일 탐색</span>
       <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
 
     </div>
 
-    <p class="intro-hint">수업·동아리·워크숍처럼 <b>여럿이 함께</b> 참여한다면 <b>공동체 · 교회 · 단체</b>를 고르고, 다음 화면에서 소속을 적어 주세요.</p>
+    <p class="intro-hint">학교·동아리·교회·팀 워크숍처럼 <b>소속</b>이 있다면 다음 화면에서 소속명을 함께 적어 주세요.</p>
 
     <p class="intro-foot">교육용 자기성찰 도구입니다. 표준화 심리검사·임상 진단·선발 도구가 아닙니다.<br>FuturePrep · IPRES Behavioral Profile · CORE 80 v4.0 · <a href="https://futureprep.kr" target="_blank" rel="noopener">futureprep.kr</a></p>
   </div>
@@ -457,7 +443,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
     </button>
     <section class="sheet">
       <div class="chosen">
-        <span class="pill solid" id="partPill">고등학생 · 청소년</span>
+        <span class="pill solid" id="partPill">청소년</span>
         <div class="t">선택한 대상으로 검사에 참여합니다</div>
         <button type="button" id="changePart">변경</button>
       </div>
@@ -519,7 +505,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         대상 선택으로
       </button>
-      <div class="badge-row"><span class="pill" id="quizPart">고등학생 · 청소년</span><span class="pill gold">IPRES CORE 80</span></div>
+      <div class="badge-row"><span class="pill" id="quizPart">청소년</span><span class="pill gold">IPRES CORE 80</span></div>
       <h2>나의 행동유형 발견하기</h2>
       <p class="desc">최근 3개월, 학교·가정·일터·모임에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 80문항을 8단계(10문항씩)로 나누어 진행합니다.</p>
 
@@ -728,10 +714,11 @@ const answers=Array(80).fill(null);
 const LS_KEY="fp_core80_"+CONFIG.EVENT_KEY;
 /* 범용 대상 트랙 — 첫 화면 카드와 ?track= 링크에서 함께 씁니다 */
 const TRACK_KEYS={
-  teen:"고등학생 · 청소년",
-  youth:"대학생 · 청년",
-  adult:"직장인 · 일반 성인",
-  group:"공동체 · 교회 · 단체"
+  teen:"청소년",
+  adult:"성인",
+  /* 예전 4트랙 링크·포스터 호환 — youth·group 은 성인으로 받습니다 */
+  youth:"성인",
+  group:"성인"
 };
 let stage=0, part="", track="", RESULT=null, sent=false, sendState="idle";
 
@@ -767,7 +754,7 @@ $('#backFromQuiz').addEventListener('click',()=>{persist();show('intro');});
 /* 새 링크 진입 시 항상 첫 화면부터 새로 시작 */
 $('#resumeBox').hidden=true;
 
-/* 링크로 미리 채우기 — ?track=group&group=분당우리교회%202부%20찬양대 */
+/* 링크로 미리 채우기 — ?track=teen|adult&group=분당우리교회%202부%20찬양대 */
 (function(){
   const q=new URLSearchParams(location.search);
   const g=(q.get('group')||'').trim();
