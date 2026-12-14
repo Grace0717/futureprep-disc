@@ -1,5 +1,5 @@
 <!-- ===================================================================
-  FuturePrep · IPRES Behavioral Profile · CORE 80 검사 화면 (워드프레스 삽입용 조각)
+  FuturePrep · IPRES Behavioral Profile (초등 고학년 40 / 청소년·성인 80) — 워드프레스 삽입용 조각
   · index.html 에서 tools/build_wp_embed.py 로 자동 생성됩니다. 직접 고치지 마세요.
   · 사용법: 워드프레스 편집화면 → 블록 추가 → '사용자 정의 HTML' → 아래 전체 붙여넣기
   · 테마 CSS와 충돌하면 wp-embed/iframe-snippet.html 을 쓰세요(권장).
@@ -46,7 +46,7 @@ a{color:inherit}
   background:linear-gradient(90deg,transparent,var(--gold-soft) 22%,var(--gold) 50%,var(--gold-soft) 78%,transparent)}
 .badge{font-family:var(--serif);font-size:10px;letter-spacing:.11em;color:var(--gold-soft);text-transform:uppercase;white-space:nowrap}
 .hero h1{margin:16px 0 8px;font-size:clamp(29px,7.2vw,40px);line-height:1.24;font-weight:800;letter-spacing:-.035em}
-.hero h1 .en{display:block;margin-top:9px;font-family:var(--serif);font-weight:500;font-size:.46em;letter-spacing:.12em;color:var(--gold-soft);text-transform:uppercase;white-space:nowrap}
+.hero h1 .en{display:block;margin-top:9px;font-family:var(--serif);font-weight:500;font-size:.42em;letter-spacing:.08em;color:var(--gold-soft);text-transform:uppercase;white-space:normal;line-height:1.5}
 .hero .sub{margin:14px 0 0;font-size:15px;color:#D8E1E8;font-weight:500;line-height:1.55;word-break:keep-all}
 .hero .dots{display:flex;gap:7px;margin-top:22px}
 .hero .dots i{width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.22)}
@@ -109,6 +109,7 @@ a{color:inherit}
 @media (min-width:720px){
   .groups{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:4px}
   .group-card{margin-top:0;height:100%;display:flex;flex-direction:column;padding:18px 18px 16px}
+  .group-card:last-child:nth-child(odd){grid-column:1 / -1}
   .group-card .title{font-size:18px}
   .group-card .d{font-size:12.5px}
   .group-card .go{margin-top:auto;padding:11px 14px;font-size:13px}
@@ -148,6 +149,8 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
 .check span small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.55}
 .privacy{font-size:12px;color:var(--muted);line-height:1.65;background:#F4F1E8;border-radius:12px;padding:13px 15px;margin-top:12px}
 .privacy b{color:#33454F}
+.guardian{margin:10px 0 0;font-size:11.8px;color:#6E6350;line-height:1.6;background:#FBF5E9;border:1px solid #EBDCBE;border-radius:10px;padding:10px 12px;word-break:keep-all}
+.guardian b{color:#4A3F2A}
 .sheet .btn{margin-top:20px}
 
 /* ══════════ 3. 검사 (4단계) ══════════ */
@@ -260,6 +263,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
 .tcol.plus h5{color:#4E7A5C}.tcol.minus h5{color:#8C4B45}
 .tcol ul{margin:0;padding-left:14px}
 .tcol li{font-size:12px;color:#3C4A54;line-height:1.55;word-break:keep-all}
+.eg p{margin:0;font-size:12.5px;color:#3C4A54;line-height:1.65;word-break:keep-all}
 @media(max-width:430px){.trait-body{grid-template-columns:1fr}.bandtable{grid-template-columns:repeat(2,1fr)}}
 @media print{.linewrap,.trait,.quad-cell,.bandrow{break-inside:avoid}}
 
@@ -397,10 +401,10 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
     <header class="hero">
       <div class="badge">FuturePrep · IPRES Behavioral Profile</div>
       <h1>나의 행동유형 발견하기
-        <span class="en">Behavioral Profile · CORE 80</span>
+        <span class="en">ELEMENTARY 40 · CORE 80</span>
       </h1>
-      <p class="sub">80문항으로 읽는 나의 행동 자원<br>학업·진로·관계에서 나는 어떻게 움직이는가</p>
-      <ul class="facts"><li>80문항 · 8단계</li><li>약 10~15분</li><li>정답·우열 없음</li><li>결과 즉시 확인</li></ul>
+      <p class="sub">초등 고학년 40문항 · 청소년·성인 80문항<br>학교·모둠·일상에서 나는 어떻게 움직이는가</p>
+      <ul class="facts"><li>초등 40문항 · 청소년·성인 80문항</li><li>약 5~15분</li><li>정답·우열 없음</li></ul>
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </header>
 
@@ -412,25 +416,32 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
     <p class="intro-note">지금 나에게 맞는 <b>대상</b>을 골라 주세요</p>
 
     <div class="groups">
+    <button class="group-card" type="button" data-part="초등 고학년" data-track="elementary">
+      <div class="top"><span class="pill">ELEMENTARY 4–6</span><span class="pill gold">학습·친구</span></div>
+      <span class="title">초등 고학년</span>
+      <span class="d">초등 4~6학년 · 쉬운 말 40문항 · 약 5~7분 · 학교·모둠활동·학습 성향</span>
+      <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+
     <button class="group-card" type="button" data-part="청소년" data-track="teen">
       <div class="top"><span class="pill">TEEN / YOUTH</span><span class="pill gold">학습·소통</span></div>
       <span class="title">청소년</span>
-      <span class="d">중·고등학생 · 학업·진로·입시 성향 및 학습·소통 스타일 탐색</span>
+      <span class="d">중·고등학생 · 80문항 · 약 10~15분 · 학업·진로·입시 성향 및 학습·소통 스타일</span>
       <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
 
     <button class="group-card" type="button" data-part="성인" data-track="adult">
       <div class="top"><span class="pill">ADULT</span><span class="pill gold">일·관계</span></div>
       <span class="title">성인</span>
-      <span class="d">대학생·직장인·학부모·일반 · 일하는 방식·관계·소통 스타일 탐색</span>
+      <span class="d">대학생·직장인·학부모·일반 · 80문항 · 일하는 방식·관계·소통 스타일</span>
       <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
 
     </div>
 
-    <p class="intro-hint">학교·동아리·교회·팀 워크숍처럼 <b>소속</b>이 있다면 다음 화면에서 소속명을 함께 적어 주세요.</p>
+    <p class="intro-hint">학교·동아리·팀·모임처럼 <b>소속</b>이 있다면 다음 화면에서 소속명을 함께 적어 주세요.</p>
 
-    <p class="intro-foot">교육용 자기성찰 도구입니다. 표준화 심리검사·임상 진단·선발 도구가 아닙니다.<br>FuturePrep · IPRES Behavioral Profile · CORE 80 v4.0 · <a href="https://futureprep.kr" target="_blank" rel="noopener">futureprep.kr</a></p>
+    <p class="intro-foot">교육용 자기성찰 도구입니다. 표준화 심리검사·임상 진단·선발 도구가 아닙니다.<br>FuturePrep · IPRES Behavioral Profile · ELEMENTARY 40 / CORE 80 · <a href="https://futureprep.kr" target="_blank" rel="noopener">futureprep.kr</a></p>
   </div>
 </main>
 
@@ -457,7 +468,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
 
       <div class="field">
         <label for="org">소속 · 학교 · 단체명<span class="req optional">선택</span></label>
-        <input type="text" id="org" maxlength="40" autocomplete="organization" placeholder="예: OO고 2학년 · OO교회 찬양대">
+        <input type="text" id="org" maxlength="40" autocomplete="organization" placeholder="예: OO고 2학년 · OO팀">
         <p class="hint">결과 카드와 집계에 함께 표시됩니다. 비워 두어도 괜찮습니다.</p>
       </div>
 
@@ -475,6 +486,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
             <small>이름을 제외한 응답·소속·검사 버전을 검사 품질 연구에 활용합니다. 거부해도 결과 제공에 영향이 없습니다.</small>
           </span>
         </label>
+        <p class="guardian"><b>만 14세 미만</b>은 보호자 또는 지도교사의 안내·동의 하에 참여해 주세요. 이름 대신 별칭을 적어도 됩니다.</p>
       </div>
 
       <p class="privacy"><b>관리 주체</b> FuturePrep (미래와 희망 교육) · <b>문의</b> <a href="https://futureprep.kr" target="_blank" rel="noopener" style="color:#3C6079">futureprep.kr</a><br>
@@ -485,7 +497,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </section>
-    <p class="intro-foot">최근 3개월의 평소 행동을 떠올리며 답해 주세요.<br>80문항 · 약 10~15분</p>
+    <p class="intro-foot" id="detailsFoot">최근 3개월의 평소 행동을 떠올리며 답해 주세요.<br>80문항 · 약 10~15분</p>
   </div>
 </main>
 
@@ -493,9 +505,9 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
 <main id="quiz" class="screen">
   <div class="qbar">
     <div class="qbar-in">
-      <span class="lab">CORE 80</span>
+      <span class="lab" id="setLab">CORE 80</span>
       <div class="bar"><i id="barFill"></i></div>
-      <span class="cnt"><b id="doneN">0</b> / 80</span>
+      <span class="cnt"><b id="doneN">0</b> / <span id="totalN">80</span></span>
     </div>
   </div>
 
@@ -505,9 +517,9 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         대상 선택으로
       </button>
-      <div class="badge-row"><span class="pill" id="quizPart">청소년</span><span class="pill gold">IPRES CORE 80</span></div>
+      <div class="badge-row"><span class="pill" id="quizPart">청소년</span><span class="pill gold" id="setPill">IPRES CORE 80</span></div>
       <h2>나의 행동유형 발견하기</h2>
-      <p class="desc">최근 3개월, 학교·가정·일터·모임에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 80문항을 8단계(10문항씩)로 나누어 진행합니다.</p>
+      <p class="desc" id="quizDesc">최근 3개월, 학교·가정·일터·모임에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 80문항을 8단계(10문항씩)로 나누어 진행합니다.</p>
 
       <div class="scale-card">
         <div class="sc-row">
@@ -527,8 +539,8 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
   <div class="dock">
     <div class="dock-in">
       <div class="dock-top">
-        <div class="dock-cnt"><b id="dockN">0</b> / 80문항 응답<span class="left" id="stageLeft"></span></div>
-        <div class="steps" aria-hidden="true"><i id="st0"></i><i id="st1"></i><i id="st2"></i><i id="st3"></i><i id="st4"></i><i id="st5"></i><i id="st6"></i><i id="st7"></i></div>
+        <div class="dock-cnt"><b id="dockN">0</b> / <span id="dockTotal">80</span>문항 응답<span class="left" id="stageLeft"></span></div>
+        <div class="steps" id="stepsBar" aria-hidden="true"></div>
       </div>
       <div class="dock-btns">
         <button class="btn btn-ghost" type="button" id="prevStage">이전 단계</button>
@@ -631,12 +643,76 @@ const ITEM_DEF=[
 ["C","나는 불편한 것이 있을 때 충분히 따져보고 개선하고자 노력한다."],
 ["C","나는 반복되는 일상은 지루하며 변화가 많은 삶의 형태를 좋아한다."]
 ];
+/* 초등 고학년(4~6학년) 40문항 — D/I/S/C 각 10문항, 4단계 × 10문항, 쉬운 말 */
+const ITEM_DEF_ELEM=[
+["D","모둠활동에서 먼저 '이렇게 해 보자' 하고 말하는 편이다."],
+["I","쉬는 시간에 친구들과 이야기하는 게 가장 재미있다."],
+["S","친구가 속상해할 때 조용히 이야기를 들어 준다."],
+["C","숙제를 시작하기 전에 무엇부터 할지 순서를 정한다."],
+["I","처음 만난 친구에게도 먼저 말을 건다."],
+["S","친구가 싫어하는 일은 참고 맞춰 주는 편이다."],
+["C","물건을 제자리에 두는 규칙을 스스로 정해서 지킨다."],
+["D","놀이나 경기에서는 이기고 싶어서 끝까지 열심히 한다."],
+["S","같은 짝과 오래 함께 공부하는 것이 편하다."],
+["I","우리 반에서 재미있는 이야기로 친구들을 웃긴 적이 많다."],
+["C","규칙이 왜 있는지 궁금해서 선생님이나 친구에게 물어본다."],
+["D","친구가 놀이 규칙을 자꾸 바꾸면 '그건 안 된다'고 말한다."],
+["S","내가 하고 싶은 것보다 친구가 하고 싶은 것을 먼저 골라 준다."],
+["C","문제를 다 풀고 나서 틀린 곳이 없는지 다시 확인한다."],
+["I","칭찬을 들으면 더 신나서 열심히 하게 된다."],
+["D","무엇을 할지 정할 때 오래 고민하지 않고 빨리 정한다."],
+["C","계획을 세우면 그 계획대로 하려고 애쓴다."],
+["I","여러 친구와 어울려 노는 것이 한 명과 노는 것보다 좋다."],
+["S","친구가 곤란할 때 말없이 옆에서 도와준다."],
+["D","내가 하고 싶은 일이 있으면 친구에게 먼저 물어보지 않고 시작한다."],
+["C","설명을 들을 때 '왜 그런지' 자꾸 생각해 본다."],
+["D","발표할 때 앞에 나가서 말하는 것이 어렵지 않다."],
+["S","화가 나도 소리를 지르지 않고 참는 편이다."],
+["I","이야기할 때 손짓과 표정을 크게 써서 재미있게 말한다."],
+["C","시험 전날에는 준비물과 공부한 것을 한 번 더 확인한다."],
+["D","모둠에서 의견이 갈리면 내가 정하는 게 빨리 끝나서 좋다."],
+["S","친구가 부탁하면 하기 싫어도 들어주는 편이다."],
+["I","새로 나온 놀이나 게임이 있으면 먼저 해 보고 싶다."],
+["C","친구가 숙제를 대충 해 오면 다시 하자고 말하는 편이다."],
+["S","쉬는 시간에 조용히 책을 읽거나 만드는 활동이 좋다."],
+["D","해야 할 일이 있으면 쉬지 않고 끝까지 해낸다."],
+["I","우리 반 행사나 발표를 재미있게 꾸미는 것을 잘한다."],
+["C","물건을 살 때 가격과 쓰임을 꼼꼼히 비교한다."],
+["S","친구 사이에 다툼이 있으면 중간에서 말리는 편이다."],
+["D","내 물건을 함부로 쓰는 친구에게 그 자리에서 이야기한다."],
+["I","친구들 앞에서 노래하거나 춤추는 것이 즐겁다."],
+["S","가족이나 선생님이 하라는 일은 말없이 잘 따른다."],
+["C","정리 정돈이 안 되어 있으면 마음이 불편해서 정리한다."],
+["D","친구보다 내가 하고 싶은 놀이를 먼저 하자고 말한다."],
+["I","하고 싶은 것이 생기면 그날 바로 해 버린다."]
+];
 const PROFILE=[
 ["결단과 실행","목표 설정, 자기주장, 신속한 결정","결론과 선택지를 먼저 제시하기","속도를 높이다 다른 의견을 놓칠 수 있는지 점검하기","결정 전에 한 사람의 의견을 더 듣기","저는 이 방향을 제안합니다. 다른 의견도 듣고 싶습니다."],
 ["표현과 연결","아이디어 공유, 관계 시작, 참여 촉진","대화의 목적을 알리고 생각을 나누기","대화가 실행 약속 없이 끝나는지 점검하기","대화 끝에 다음 행동과 기한을 정하기","좋은 생각입니다. 다음에 무엇을 하면 좋을까요?"],
 ["돌봄과 지속","꾸준한 협력, 안정적인 진행, 관계 조율","변경 사항을 미리 알리고 생각할 시간 주기","불편한 의견을 미루거나 부담을 혼자 지는지 점검하기","작은 요청이나 반대 의견을 한 문장으로 표현하기","함께하고 싶지만 이 부분은 조정이 필요합니다."],
 ["분별과 정교함","근거 비교, 기준 확인, 오류 점검","기대 기준과 필요한 정보를 구체적으로 나누기","확인을 반복하다 실행이 늦어지는지 점검하기","필수 기준을 정하고 작은 실행부터 시작하기","필수 조건은 확인했습니다. 우선 작은 단계부터 해보겠습니다."]
 ];
+/* 초등 고학년용 결과지 문구 — 학습 스타일 · 모둠활동/친구관계 · 부모님/선생님과의 소통 팁 */
+const ELEM_PROFILE=[
+["결단과 실행","목표를 향해 먼저 움직이는 힘","","","","내가 정한 목표를 끝까지 해내는 힘이 있어요."],
+["표현과 연결","사람과 분위기로 움직이는 힘","","","","사람들과 이야기하며 배우는 힘이 있어요."],
+["돌봄과 지속","곁을 지키며 꾸준히 하는 힘","","","","친구를 챙기며 꾸준히 해내는 힘이 있어요."],
+["분별과 정교함","꼼꼼하게 확인하는 힘","","","","차분히 확인하고 정확하게 해내는 힘이 있어요."]
+];
+const ELEM_GUIDE={
+ D:{learn:"목표를 정해 주면 힘이 나요. 오늘은 여기까지처럼 짧은 목표를 세우고 하나씩 지우면 성취감이 커요. 긴 숙제는 작은 단위로 나누어 하면 좋아요.",
+    group:"모둠에서는 앞에서 이끄는 역할이 잘 맞아요. 친구 의견을 끝까지 듣고 '네 생각은 어때?'를 한 번 더 물으면 훨씬 좋아져요.",
+    talk:"스스로 해 보게 맡겨 주세요. 결과를 구체적으로 칭찬해 주고, 무엇을 할지 정할 때는 선택지를 두 개 주면 스스로 결정하는 힘이 자라요."},
+ I:{learn:"이야기나 그림, 노래처럼 재미있는 것과 연결하면 잘 기억해요. 배운 것을 친구에게 설명해 보면 더 오래 남아요. 끝내기 전에 한 번 확인하는 습관을 들이면 좋아요.",
+    group:"모둠 분위기를 밝히고 아이디어를 내는 역할이 잘 맞아요. 내가 말하는 차례가 길어질 때 친구 차례를 기다리면 더 좋아져요.",
+    talk:"이야기를 끝까지 들어 주고 '오늘 재미있었던 것 하나'만 물어보세요. 긴 설명보다 짧고 재미있게 알려 주면 잘 따라와요."},
+ S:{learn:"조용한 자리에서 꾸준히 하는 힘이 있어요. 매일 같은 시간에 조금씩 하는 계획이 잘 맞아요. 싫거나 어려울 때 '이건 좀 어려워요'라고 말하는 연습도 함께 해 보세요.",
+    group:"친구를 챙기고 사이를 조정하는 역할이 잘 맞아요. 내가 하고 싶은 것을 한 번은 말해 보도록 해 보세요.",
+    talk:"재촉하기보다 '천천히 해도 괜찮아'라고 말해 주세요. 고마운 점을 구체적으로 짚어 주면 힘이 나요."},
+ C:{learn:"순서와 이유를 알면 잘 배워요. 계획표와 체크리스트가 큰 도움이 돼요. 완벽하지 않아도 '일단 시작'하는 연습을 하면 더 빨라져요.",
+    group:"규칙과 준비물을 챙기는 역할이 잘 맞아요. 친구가 대충 했을 때는 부드럽게 말하는 연습을 해 보세요.",
+    talk:"이유와 기준을 미리 알려 주세요. '틀려도 괜찮아'라는 말이 큰 힘이 됩니다."}
+};
 const TYPE_KO={D:"결단과 실행",I:"표현과 연결",S:"돌봄과 지속",C:"분별과 정교함"};
 const TYPE_EN={D:"Dominance",I:"Influence",S:"Steadiness",C:"Conscientiousness"};
 const TYPE_COLOR={D:"#B84940",I:"#A17A27",S:"#518363",C:"#426D9C"};
@@ -673,7 +749,7 @@ const CONFIG={
   RETENTION_DAYS:90,
   CONTACT:"futureprep.kr"
 };
-const STAGES=[
+const STAGES_CORE=[
   {label:"1단계",range:"1~10번",sub:"평소의 나를 떠올리며"},
   {label:"2단계",range:"11~20번",sub:"조금 더 이어서"},
   {label:"3단계",range:"21~30번",sub:"생각나는 대로"},
@@ -683,21 +759,34 @@ const STAGES=[
   {label:"7단계",range:"61~70번",sub:"마지막 구간"},
   {label:"8단계",range:"71~80번",sub:"끝까지 천천히"}
 ];
+const STAGES_ELEM=[
+  {label:"1단계",range:"1~10번",sub:"쉬운 말로 천천히"},
+  {label:"2단계",range:"11~20번",sub:"절반쯤 왔어요"},
+  {label:"3단계",range:"21~30번",sub:"조금만 더"},
+  {label:"4단계",range:"31~40번",sub:"마지막 열 문제"}
+];
 const ROMAN=["Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","Ⅵ","Ⅶ","Ⅷ"];
 
 /* ================= 원본 로직 ================= */
-const ITEMS=ITEM_DEF.map(([t,text],i)=>({t:TYPES.indexOf(t),id:t+String(i+1).padStart(2,'0'),text}));
-function score_(a){
-  if(!Array.isArray(a)||a.length!==80||a.some(v=>!Number.isInteger(v)||v<0||v>5))throw Error('응답 형식 오류');
+function makeItems(def){return def.map(([t,text],i)=>({t:TYPES.indexOf(t),id:t+String(i+1).padStart(2,'0'),text}));}
+const ITEMS=makeItems(ITEM_DEF);
+const ITEMS_ELEM=makeItems(ITEM_DEF_ELEM);
+const CORE_TOTAL=80, ELEM_TOTAL=40;
+function scoreItems(a,items){
+  if(!Array.isArray(a)||a.length!==items.length||a.some(v=>!Number.isInteger(v)||v<0||v>5))throw Error('응답 형식 오류');
+  const per=items.length/4;
   let sum=[0,0,0,0],n=[0,0,0,0];
-  ITEMS.forEach((it,i)=>{if(a[i]>0){sum[it.t]+=a[i];n[it.t]++;}});
-  /* 1~5점 합을 20문항 기준(20~100)으로 환산 — 0(판단하기 어렵다)은 그 유형에서 제외 */
+  items.forEach((it,i)=>{if(a[i]>0){sum[it.t]+=a[i];n[it.t]++;}});
+  /* 1~5점 합을 20문항 기준(20~100점)으로 환산 — 0(판단하기 어렵다)은 그 유형에서 제외 */
   let scores=sum.map((v,i)=>n[i]>0?Math.round(v/n[i]*20):null);
   let raw=sum.map((v,i)=>n[i]>0?v:null);
   let full=scores.every(v=>v!==null),max=full?Math.max(...scores):null;
   return {scores,raw,n,full,lead:full?TYPES.filter((t,i)=>scores[i]===max):[],
-    flags:[n.some(v=>v<20)?'판단 보류 응답 있음':'',[1,2,3,4,5].some(v=>a.filter(x=>x===v).length>=70)?'동일 선택 집중: 해석 참고':''].filter(Boolean)};
+    flags:[n.some(v=>v<per)?'판단 보류 응답 있음':'',[1,2,3,4,5].some(v=>a.filter(x=>x===v).length>=Math.ceil(a.length*0.875))?'동일 선택 집중: 해석 참고':''].filter(Boolean)};
 }
+function score_(a){return scoreItems(a,ITEMS);}
+function scoreElem_(a){return scoreItems(a,ITEMS_ELEM);}
+function scoreFor(a){return scoreItems(a,a.length===ELEM_TOTAL?ITEMS_ELEM:ITEMS);}
 function bandOf(v){
   if(v===null||v===undefined)return '–';
   if(v<=50)return '매우 낮음';
@@ -710,10 +799,11 @@ function bandOf(v){
 /* ================= 상태 ================= */
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
-const answers=Array(80).fill(null);
+const answers=[];
 const LS_KEY="fp_core80_"+CONFIG.EVENT_KEY;
 /* 범용 대상 트랙 — 첫 화면 카드와 ?track= 링크에서 함께 씁니다 */
 const TRACK_KEYS={
+  elementary:"초등 고학년",
   teen:"청소년",
   adult:"성인",
   /* 예전 4트랙 링크·포스터 호환 — youth·group 은 성인으로 받습니다 */
@@ -721,6 +811,12 @@ const TRACK_KEYS={
   group:"성인"
 };
 let stage=0, part="", track="", RESULT=null, sent=false, sendState="idle";
+const isElem=()=>track==='elementary';
+const totalItems=()=>isElem()?ELEM_TOTAL:CORE_TOTAL;
+const stageCount=()=>totalItems()/10;
+const activeItems=()=>isElem()?ITEMS_ELEM:ITEMS;
+const stagesOf=()=>isElem()?STAGES_ELEM:STAGES_CORE;
+function resetAnswers(){answers.length=0;for(let i=0;i<totalItems();i++)answers.push(null);}
 
 function rid(){const b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');}
 let responseId=rid();
@@ -738,10 +834,30 @@ function show(screen){
 }
 
 /* ================= 1. 대상 선택 ================= */
+/* 선택한 대상에 맞춰 진행 표시·문구를 바꿉니다 (초등 40 / 청소년·성인 80) */
+function applyTrackUI(){
+  const elem=isElem(), total=totalItems(), n=stageCount();
+  $('#setLab').textContent=elem?'ELEMENTARY 40':'CORE 80';
+  $('#setPill').textContent=elem?'IPRES ELEMENTARY 40':'IPRES CORE 80';
+  $('#totalN').textContent=total;
+  $('#dockTotal').textContent=total;
+  $('#detailsFoot').innerHTML=elem?"최근 3개월의 평소 모습을 떠올리며 답해 주세요.<br>40문항 · 약 5~7분"
+    :"최근 3개월의 평소 행동을 떠올리며 답해 주세요.<br>80문항 · 약 10~15분";
+  $('#quizDesc').innerHTML=elem?"최근 3개월, 학교·집·모둠활동에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 쉬운 말 40문항을 4단계(10문항씩)로 나누어 진행합니다."
+    :"최근 3개월, 학교·가정·일터·모임에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 80문항을 8단계(10문항씩)로 나누어 진행합니다.";
+  const bar=$('#stepsBar');
+  bar.replaceChildren();
+  for(let k=0;k<n;k++){const i=document.createElement('i');i.id='st'+k;bar.append(i);}
+  $('#nextStage').textContent=`다음 단계 (2/${n})`;
+  $('#prevStage').disabled=true;
+}
 function choosePart(p,t){
   part=p; track=t||"";
+  stage=0;
+  resetAnswers();
   $('#partPill').textContent=p;
   $('#quizPart').textContent=p;
+  applyTrackUI();
   persist();
   show('details');
   setTimeout(()=>{ if(!$('#name').value) $('#name').focus(); },280);
@@ -754,7 +870,7 @@ $('#backFromQuiz').addEventListener('click',()=>{persist();show('intro');});
 /* 새 링크 진입 시 항상 첫 화면부터 새로 시작 */
 $('#resumeBox').hidden=true;
 
-/* 링크로 미리 채우기 — ?track=teen|adult&group=분당우리교회%202부%20찬양대 */
+/* 링크로 미리 채우기 — ?track=elementary|teen|adult&group=팀이름 */
 (function(){
   const q=new URLSearchParams(location.search);
   const g=(q.get('group')||'').trim();
@@ -769,6 +885,7 @@ $('#start').addEventListener('click',()=>{
   if(!name){toast('성명 또는 별칭을 입력해 주세요.');$('#name').focus();return;}
   if(!$('#consent').checked){toast('개인정보 수집·이용 동의가 필요합니다.');$('#consent').focus();return;}
   persist();
+  if(answers.length!==totalItems()) resetAnswers();
   stage=0;show('quiz');renderStage();
 });
 
@@ -776,7 +893,7 @@ $('#start').addEventListener('click',()=>{
 const SHORT=["전혀","아니다","보통","그렇다","매우"];
 
 function renderStage(){
-  const s=STAGES[stage];
+  const s=stagesOf()[stage];
   const host=$('#stageHost');
   host.replaceChildren();
   const head=document.createElement('div');
@@ -786,7 +903,7 @@ function renderStage(){
   sec.append(head);
 
   for(let i=stage*10;i<stage*10+10;i++){
-    const it=ITEMS[i];
+    const it=activeItems()[i];
     const art=document.createElement('article');
     art.className='q'+(answers[i]!==null?' done':'');
     art.id='q'+i;art.dataset.i=i;
@@ -830,21 +947,22 @@ function answer(i,v){
 function stageDone(k){return answers.slice(k*10,k*10+10).every(v=>v!==null);}
 
 function updateProgress(){
-  const n=answers.filter(v=>v!==null).length;
-  $('#doneN').textContent=n;
-  $('#dockN').textContent=n;
-  $('#barFill').style.width=(n/80*100)+'%';
-  for(let k=0;k<8;k++){
+  const total=totalItems(), n=stageCount();
+  const done=answers.filter(v=>v!==null).length;
+  $('#doneN').textContent=done;
+  $('#dockN').textContent=done;
+  $('#barFill').style.width=(done/total*100)+'%';
+  for(let k=0;k<n;k++){
     const el=$('#st'+k);if(!el)continue;
     el.className=(k===stage?'on':(stageDone(k)?'done':''));
   }
   const prev=$('#prevStage'),next=$('#nextStage');
   prev.disabled=stage===0;
-  if(stage===7){next.textContent='결과 확인하기';next.disabled=false;}
-  else{next.textContent=`다음 단계 (${stage+2}/8)`;}
+  if(stage===n-1){next.textContent='결과 확인하기';next.disabled=false;}
+  else{next.textContent=`다음 단계 (${stage+2}/${n})`;}
   const left=answers.slice(stage*10,stage*10+10).filter(v=>v===null).length;
   const sl=$("#stageLeft");
-  if(sl) sl.textContent=left>0?(stage===7?`${left}문항 남음`:`이 단계 ${left}문항 남음`):"이 단계 완료";
+  if(sl) sl.textContent=left>0?(stage===n-1?`${left}문항 남음`:`이 단계 ${left}문항 남음`):"이 단계 완료";
 }
 
 $('#prevStage').addEventListener('click',()=>{
@@ -859,7 +977,7 @@ $('#nextStage').addEventListener('click',()=>{
     if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('active');}
     return;
   }
-  if(stage<7){stage++;renderStage();window.scrollTo({top:0,behavior:'smooth'});}
+  if(stage<stageCount()-1){stage++;renderStage();window.scrollTo({top:0,behavior:'smooth'});}
   else{
     const miss=answers.findIndex(v=>v===null);
     if(miss>=0){stage=Math.floor(miss/10);renderStage();window.scrollTo({top:0,behavior:'smooth'});toast('응답하지 않은 문항이 있습니다.');return;}
@@ -869,7 +987,7 @@ $('#nextStage').addEventListener('click',()=>{
 
 /* ================= 4. 결과 ================= */
 function finish(){
-  RESULT=score_(answers.slice());
+  RESULT=scoreFor(answers.slice());
   const name=$('#name').value.trim(), org=$('#org').value.trim();
   renderResult(name,part,org);
   show('result');
@@ -879,7 +997,20 @@ function fmt(v){return v===null?'–':String(v);}
 function metaJoin(a,b){return [a,b].filter(Boolean).join(' · ');}
 
 /* FuturePrep 홈페이지 CTA — 결과지 최상단 */
-function ctaHTML(){
+function ctaHTML(elem){
+  if(elem){
+    return `<section class="fp-cta">
+    <div class="kick">FuturePrep IPRES</div>
+    <h4>아이의 학습·친구 성향을 더 깊이 이해하고 싶다면?</h4>
+    <p>IPRES는 성향·강점·학업·환경을 함께 보고 지금 아이에게 무엇이 필요한지 찾는 FuturePrep의 진단 체계입니다. 이 결과를 출발점으로 아이의 학습·친구·진로 고민을 함께 정리할 수 있습니다.</p>
+    <ul>
+      <li><b>학부모 1:1 상담</b> — 학습·친구·진로 고민을 함께 정리</li>
+      <li><b>IPRES 전체 통합 진단</b> — IDENTITY · POSITIONING · ROADMAP · EVIDENCE · STORY</li>
+    </ul>
+    <a class="go" href="${CONFIG.HOME_URL}" target="_blank" rel="noopener">학부모 상담·IPRES 진단 보기 <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="tiny">futureprep.kr로 이동합니다 · 검사 결과만으로 상담이 자동으로 신청되지는 않습니다.</div>
+  </section>`;
+  }
   return `<section class="fp-cta">
     <div class="kick">FuturePrep IPRES</div>
     <h4>이 행동유형이 나의 진로·전공·입시 전략과 어떻게 연결되는지 궁금하다면?</h4>
@@ -975,6 +1106,15 @@ function seniorCard(i,label){
   </div>`;
 }
 
+/* 초등 고학년용 — 유형별 학습·모둠·소통 안내 (key: learn | group | talk) */
+function elemRowCard(i,key,label){
+  const t=TYPES[i],c=TYPE_COLOR[t],g=ELEM_GUIDE[t][key];
+  return `<div class="trait" style="--tc:${c}">
+    <div class="trait-head"><span class="tl" style="color:${c}">${t}</span><div><b>${ELEM_PROFILE[i][0]}</b><small>${label||'ELEMENTARY 40'}</small></div></div>
+    <div class="eg"><p>${g}</p></div>
+  </div>`;
+}
+
 function quadHTML(mainIdx){
   const order=[["D",0,0],["I",0,1],["C",1,0],["S",1,1]];
   return `<div class="quad">
@@ -991,20 +1131,24 @@ function quadHTML(mainIdx){
 
 function renderResult(name,partName,orgName){
   const x=RESULT;
-  const metaLine=[partName,orgName].filter(Boolean).join(' · ');  const ranked=TYPES.map((t,i)=>({t,i,v:x.scores[i]})).filter(z=>z.v!==null).sort((a,b)=>b.v-a.v||a.i-b.i);
+  const elem=isElem();
+  const PR=elem?ELEM_PROFILE:PROFILE;
+  const metaLine=[partName,orgName].filter(Boolean).join(' · ');
+  const ranked=TYPES.map((t,i)=>({t,i,v:x.scores[i]})).filter(z=>z.v!==null).sort((a,b)=>b.v-a.v||a.i-b.i);
   const leadIdx=x.full?x.lead.map(t=>TYPES.indexOf(t)):[];
   const main=leadIdx.length?leadIdx[0]:(ranked.length?ranked[0].i:0);
   const multi=leadIdx.length>1;
   const secondary=ranked.find(z=>z.i!==main)||null;
   const complex=[main,secondary?secondary.i:-1].filter(i=>i>=0).map(i=>TYPES[i]).join('');
-  const p=PROFILE[main];
+  const p=PR[main];
   const dateStr=new Date().toLocaleDateString('ko-KR');
-  const sameTxt=multi?leadIdx.map(i=>TYPES[i]+' '+PROFILE[i][0]).join(' · '):null;
+  const sameTxt=multi?leadIdx.map(i=>TYPES[i]+' '+PR[i][0]).join(' · '):null;
   const others=[0,1,2,3].filter(i=>i!==main);
+  const body=elem?elemBody(main,secondary,multi,others):coreBody(main,secondary,multi,others);
   $('#result').innerHTML=`
   <div class="wrap">
     <header class="r-hero">
-      <div class="badge">IPRES Behavioral Profile · CORE 80</div>
+      <div class="badge">${elem?'IPRES Behavioral Profile · ELEMENTARY 40':'IPRES Behavioral Profile · CORE 80'}</div>
       <div class="r-name"><b>${esc(name)}</b> 님</div>
       ${metaLine?`<div class="r-meta">${esc(metaLine)}</div>`:''}
       <div class="r-type">
@@ -1013,17 +1157,17 @@ function renderResult(name,partName,orgName){
       </div>
       <div class="r-secondary">
         ${multi?`<span class="chip">공동 주유형</span>${sameTxt}`:`<span class="chip">복합유형</span>${complex}`}
-        ${secondary?`<span class="sep">·</span>${TYPES[secondary.i]} ${PROFILE[secondary.i][0]} ${fmt(secondary.v)}점`:''}
+        ${secondary?`<span class="sep">·</span>${TYPES[secondary.i]} ${PR[secondary.i][0]} ${fmt(secondary.v)}점`:''}
       </div>
       <p class="r-quote">${p[5]}</p>
       <div class="r-date">${dateStr} · FuturePrep · IPRES Behavioral Profile</div>
     </header>
 
-    ${ctaHTML()}
+    ${ctaHTML(elem)}
 
     <section class="r-card">
       <h3>① 그래프 · 네 가지 행동 자원</h3>
-      <p class="cap">유형별 총합계(20~100점)입니다. 20문항 × 1~5점이며, 60점이 평균입니다.</p>
+      <p class="cap">${elem?'유형별 총합계(20~100점)입니다. 10문항 × 1~5점이며, 60점이 평균입니다.':'유형별 총합계(20~100점)입니다. 20문항 × 1~5점이며, 60점이 평균입니다.'}</p>
       <div class="linewrap">${lineSVG(x.scores)}</div>
       <div class="bars">${barsHTML(x.scores)}</div>
       <div class="bandtable">
@@ -1033,6 +1177,35 @@ function renderResult(name,partName,orgName){
       ${!x.full?`<p class="r-note">일부 유형의 응답이 없어 순위 해석을 보류합니다.</p>`:''}
     </section>
 
+    ${body}
+
+    <section class="r-card">
+      <h3>저장하고 나누기</h3>
+      <p class="cap">결과 카드를 이미지로 저장하거나 인쇄해 두면 언제든 다시 볼 수 있습니다.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="savePng" type="button">📸 결과 카드 이미지 저장 (PNG)</button>
+        <button class="btn btn-ghost" id="printBtn" type="button">🖨️ PDF / 인쇄 저장</button>
+      </div>
+      <div class="send" id="sendStatus"><span class="dot"></span><span id="sendText">결과를 준비하는 중입니다.</span></div>
+      <p class="fine"><b>교육용 자기성찰 도구</b>입니다. 표준화·신뢰도·타당도 검증 전이며, 능력·인격·신앙·진로 적합성을 평가하지 않습니다. 응답은 제출일로부터 ${CONFIG.RETENTION_DAYS}일 보관 후 파기됩니다. 문의·철회: ${CONFIG.CONTACT}</p>
+      ${elem?`<p class="fine" style="color:#6E6350"><b>보호자 안내</b> — 만 14세 미만은 보호자 또는 지도교사의 안내·동의 하에 참여합니다. 이 결과는 아이를 평가하는 점수가 아니라, 아이가 편하게 지낼 수 있는 방법을 찾는 참고 자료입니다.</p>`:''}
+      <p class="fine" style="text-align:center;margin-top:12px">FuturePrep · IPRES Behavioral Profile | <a href="${CONFIG.HOME_URL}" target="_blank" rel="noopener" style="color:#8A6C33;font-weight:700">futureprep.kr</a></p>
+      <button class="reset" id="reset" type="button">처음부터 다시 검사하기</button>
+    </section>
+  </div>`;
+
+  $('#savePng').addEventListener('click',()=>saveCard(name,metaLine));
+  $('#printBtn').addEventListener('click',()=>window.print());
+  $('#reset').addEventListener('click',()=>{
+    if(!confirm('응답을 모두 지우고 처음부터 다시 시작할까요?'))return;
+    try{localStorage.removeItem(LS_KEY);}catch(e){}
+    location.reload();
+  });
+}
+
+/* ── 청소년·성인(CORE 80) 결과 본문 ── */
+function coreBody(main,secondary,multi,others){
+  return `
     <section class="r-card">
       <h3>② 스트레스 해소하기</h3>
       <p class="cap">나의 주유형 <b>${TYPES[main]}</b> 칸이 강조되어 있습니다. 그 칸의 방법이 나에게 잘 맞습니다.</p>
@@ -1064,29 +1237,31 @@ function renderResult(name,partName,orgName){
       <p class="cap">가장 자주 사용하는 행동 자원입니다. 상황에 따라 다른 자원도 함께 쓸 수 있습니다.</p>
       ${detailHTML(main,'주유형')}
       ${secondary&&!multi?`<div class="acc"><details><summary><span class="st">보조 유형 · ${TYPES[secondary.i]} ${PROFILE[secondary.i][0]} (${fmt(secondary.v)})</span><span class="plus"></span></summary><div class="acc-body">${detailHTML(secondary.i,'보조 유형')}</div></details></div>`:''}
-    </section>
+    </section>`;
+}
 
+/* ── 초등 고학년(ELEMENTARY 40) 결과 본문 — 학습 스타일 · 모둠활동/친구관계 · 부모님/선생님과의 소통 팁 ── */
+function elemBody(main,secondary,multi,others){
+  const sec=secondary&&!multi?secondary.i:null;
+  const rest=others.filter(i=>i!==sec);
+  const block=(num,title,cap,key)=>`
     <section class="r-card">
-      <h3>저장하고 나누기</h3>
-      <p class="cap">결과 카드를 이미지로 저장하거나 인쇄해 두면 언제든 다시 볼 수 있습니다.</p>
-      <div class="actions">
-        <button class="btn btn-primary" id="savePng" type="button">📸 결과 카드 이미지 저장 (PNG)</button>
-        <button class="btn btn-ghost" id="printBtn" type="button">🖨️ PDF / 인쇄 저장</button>
+      <h3>${num} ${title}</h3>
+      <p class="cap">${cap}</p>
+      ${elemRowCard(main,key,'주유형')}
+      ${sec!==null?elemRowCard(sec,key,'보조 유형'):''}
+      <div class="acc">
+        ${rest.map(i=>`<details><summary><span class="st"><b style="color:${TYPE_COLOR[TYPES[i]]}">${TYPES[i]}</b> · ${ELEM_PROFILE[i][0]}</span><span class="plus"></span></summary><div class="acc-body">${elemRowCard(i,key)}</div></details>`).join('')}
       </div>
-      <div class="send" id="sendStatus"><span class="dot"></span><span id="sendText">결과를 준비하는 중입니다.</span></div>
-      <p class="fine"><b>교육용 자기성찰 도구</b>입니다. 표준화·신뢰도·타당도 검증 전이며, 능력·인격·신앙·진로 적합성을 평가하지 않습니다. 응답은 제출일로부터 ${CONFIG.RETENTION_DAYS}일 보관 후 파기됩니다. 문의·철회: ${CONFIG.CONTACT}</p>
-      <p class="fine" style="text-align:center;margin-top:12px">FuturePrep · IPRES Behavioral Profile | <a href="${CONFIG.HOME_URL}" target="_blank" rel="noopener" style="color:#8A6C33;font-weight:700">futureprep.kr</a></p>
-      <button class="reset" id="reset" type="button">처음부터 다시 검사하기</button>
-    </section>
-  </div>`;
-
-  $('#savePng').addEventListener('click',()=>saveCard(name,metaLine));
-  $('#printBtn').addEventListener('click',()=>window.print());
-  $('#reset').addEventListener('click',()=>{
-    if(!confirm('응답을 모두 지우고 처음부터 다시 시작할까요?'))return;
-    try{localStorage.removeItem(LS_KEY);}catch(e){}
-    location.reload();
-  });
+    </section>`;
+  return block('②','학습 스타일','어떤 방식으로 배울 때 편하고 오래 기억하는지 봅니다. 숙제·시험 준비에 바로 써 볼 수 있어요.','learn')
+    + block('③','모둠활동 · 친구관계','모둠활동과 친구 사이에서 내가 편하게 잘하는 역할입니다.','group')
+    + block('④','부모님 · 선생님과의 소통 팁','가까운 어른이 어떤 말과 방식으로 도와주면 힘이 나는지 정리했습니다.','talk')
+    + `<section class="r-card">
+      <h3>보호자 · 선생님께</h3>
+      <p class="cap">이 결과는 아이를 평가하는 점수가 아니라, 아이가 편하게 지낼 수 있는 방법을 찾기 위한 참고 자료입니다. 네 가지 유형은 모두 필요한 힘이며, 점수의 높고 낮음으로 아이를 비교하지 않도록 도와주세요.</p>
+      <p class="r-note">아이와 함께 결과를 보며 “너는 어떤 방식이 편해?”라고 물어보면 이야기가 더 잘 열립니다.</p>
+    </section>`;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
@@ -1100,7 +1275,7 @@ function send(name,partName,orgName,research){
   }
   box.className='send wait';txt.textContent='결과를 집계 시트로 보내는 중입니다.';
   const payload={
-    key:CONFIG.EVENT_KEY,event:CONFIG.EVENT_NAME,id:responseId,version:VERSION,policy:POLICY,
+    key:CONFIG.EVENT_KEY,event:CONFIG.EVENT_NAME,id:responseId,version:isElem()?'ELEMENTARY 40 · v1.0':VERSION,policy:POLICY,
     name,part:metaJoin(partName,orgName),track:partName||'',org:orgName||'',
     consent:$('#consent').checked===true,research:research===true,
     answers:answers.slice(),scores:RESULT.scores,lead:RESULT.lead,
@@ -1132,6 +1307,7 @@ function saveCard(name,partName){
   if(document.fonts&&document.fonts.load){document.fonts.load('400 24px FPCore').then(go).catch(go);}else{go();}
 }
 function drawCard(name,partName){
+  if(isElem())return drawElemCard(name,partName);
   const x=RESULT;
   const ranked=TYPES.map((t,i)=>({i,v:x.scores[i]})).filter(z=>z.v!==null).sort((a,b)=>b.v-a.v||a.i-b.i);
   const main=x.full&&x.lead.length?TYPES.indexOf(x.lead[0]):(ranked.length?ranked[0].i:0);
@@ -1180,34 +1356,7 @@ function drawCard(name,partName){
   /* 그래프 */
   g.fillStyle=NAVY;g.font=`800 26px ${KR}`;
   g.fillText("① 그래프 · 네 가지 행동 자원 (20~100점)",pad,548);
-  const gx=pad+34,gy=590,gw=W-pad*2-120,gh=250;
-  const yv=v=>gy+gh-(Math.max(20,Math.min(100,v))-20)/80*gh;
-  const bands=[[91,100,"매우 높음(91~)","#EDE4D2"],[81,90,"높음(81~90)","#F1EADA"],[61,80,"보통(61~80)","#F7F3EA"],[51,60,"낮음(51~60)","#F1EADA"],[20,50,"매우 낮음(~50)","#EDE4D2"]];
-  bands.forEach(([a,b,lab,col])=>{
-    g.fillStyle=col;g.fillRect(gx,yv(b),gw,yv(a)-yv(b));
-    g.fillStyle="#7A8790";g.font=`400 14px ${KR}`;g.fillText(lab,gx+gw+14,(yv(a)+yv(b))/2+5);
-  });
-  [20,30,40,50,60,70,80,90,100].forEach(v=>{
-    g.strokeStyle=v===60?"#B9A88A":"#E3DACA";g.lineWidth=v===60?1.6:1;
-    g.setLineDash(v===60?[7,5]:[]);
-    g.beginPath();g.moveTo(gx,yv(v));g.lineTo(gx+gw,yv(v));g.stroke();
-    g.setLineDash([]);
-    g.fillStyle=v===60?"#8A6C33":"#8C8474";g.font=v===60?`700 13px ${KR}`:`400 13px ${KR}`;g.textAlign="right";g.fillText(String(v),gx-10,yv(v)+4);g.textAlign="left";
-  });
-  g.fillStyle="#8A6C33";g.font=`700 11px ${KR}`;g.textAlign="right";g.fillText("평균",gx-34,yv(60)+4);g.textAlign="left";
-  const xs=[0,1,2,3].map(i=>gx+gw*(i+0.5)/4);
-  g.strokeStyle="#1D3B57";g.lineWidth=3;g.beginPath();
-  xs.forEach((cx,i)=>{const v=x.scores[i]===null?20:x.scores[i];i?g.lineTo(cx,yv(v)):g.moveTo(cx,yv(v));});
-  g.stroke();
-  xs.forEach((cx,i)=>{
-    const v=x.scores[i]===null?20:x.scores[i];
-    g.beginPath();g.arc(cx,yv(v),7,0,Math.PI*2);g.fillStyle=TYPE_COLOR[TYPES[i]];g.fill();
-    g.strokeStyle="#FFFDF8";g.lineWidth=3;g.stroke();
-    g.fillStyle=NAVY;g.font=`700 17px ${KR}`;g.textAlign="center";
-    g.fillText(x.scores[i]===null?'–':String(x.scores[i]),cx,yv(v)-16);
-    g.fillStyle=TYPE_COLOR[TYPES[i]];g.font=`700 18px ${KR}`;
-    g.fillText(TYPES[i],cx,gy+gh+26);g.textAlign="left";
-  });
+  paintGraph(g,x,pad+34,590,W-pad*2-120,250,KR);
 
   /* 스트레스 2×2 */
   g.fillStyle=NAVY;g.font=`800 24px ${KR}`;
@@ -1264,16 +1413,139 @@ function drawCard(name,partName){
   g.textAlign="right";g.fillStyle=GOLD;g.font=`600 15px ${SERIF}`;
   g.fillText(new Date().toLocaleDateString('ko-KR'),W-pad,fy+32);g.textAlign="left";
 
+  saveCanvas(cv,name,'IPRES_행동유형_결과');
+}
+
+/* 결과 카드의 꺾은선 그래프(20~100점 · 60점 평균선)를 그립니다 */
+function paintGraph(g,x,gx,gy,gw,gh,KR){
+  const NAVY="#152E44";
+  const yv=v=>gy+gh-(Math.max(20,Math.min(100,v))-20)/80*gh;
+  const bands=[[91,100,"매우 높음(91~)","#EDE4D2"],[81,90,"높음(81~90)","#F1EADA"],[61,80,"보통(61~80)","#F7F3EA"],[51,60,"낮음(51~60)","#F1EADA"],[20,50,"매우 낮음(~50)","#EDE4D2"]];
+  bands.forEach(([a,b,lab,col])=>{
+    g.fillStyle=col;g.fillRect(gx,yv(b),gw,yv(a)-yv(b));
+    g.fillStyle="#7A8790";g.font=`400 14px ${KR}`;g.fillText(lab,gx+gw+14,(yv(a)+yv(b))/2+5);
+  });
+  [20,30,40,50,60,70,80,90,100].forEach(v=>{
+    g.strokeStyle=v===60?"#B9A88A":"#E3DACA";g.lineWidth=v===60?1.6:1;
+    g.setLineDash(v===60?[7,5]:[]);
+    g.beginPath();g.moveTo(gx,yv(v));g.lineTo(gx+gw,yv(v));g.stroke();
+    g.setLineDash([]);
+    g.fillStyle=v===60?"#8A6C33":"#8C8474";g.font=v===60?`700 13px ${KR}`:`400 13px ${KR}`;g.textAlign="right";g.fillText(String(v),gx-10,yv(v)+4);g.textAlign="left";
+  });
+  g.fillStyle="#8A6C33";g.font=`700 11px ${KR}`;g.textAlign="right";g.fillText("평균",gx-34,yv(60)+4);g.textAlign="left";
+  const xs=[0,1,2,3].map(i=>gx+gw*(i+0.5)/4);
+  g.strokeStyle="#1D3B57";g.lineWidth=3;g.beginPath();
+  xs.forEach((cx,i)=>{const v=x.scores[i]===null?20:x.scores[i];i?g.lineTo(cx,yv(v)):g.moveTo(cx,yv(v));});
+  g.stroke();
+  xs.forEach((cx,i)=>{
+    const v=x.scores[i]===null?20:x.scores[i];
+    g.beginPath();g.arc(cx,yv(v),7,0,Math.PI*2);g.fillStyle=TYPE_COLOR[TYPES[i]];g.fill();
+    g.strokeStyle="#FFFDF8";g.lineWidth=3;g.stroke();
+    g.fillStyle=NAVY;g.font=`700 17px ${KR}`;g.textAlign="center";
+    g.fillText(x.scores[i]===null?'–':String(x.scores[i]),cx,yv(v)-16);
+    g.fillStyle=TYPE_COLOR[TYPES[i]];g.font=`700 18px ${KR}`;
+    g.fillText(TYPES[i],cx,gy+gh+26);g.textAlign="left";
+  });
+}
+
+function saveCanvas(cv,name,prefix){
   cv.toBlob(b=>{
     if(!b){toast('이미지 저장에 실패했습니다. 화면을 캡처해 주세요.');return;}
     const url=URL.createObjectURL(b);
     const a=document.createElement('a');
     const safe=(name||'참가자').replace(/[\\/:*?"<>|]/g,'_').slice(0,30);
-    a.href=url;a.download=`IPRES_행동유형_결과_${safe}.png`;
+    a.href=url;a.download=`${prefix}_${safe}.png`;
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),4000);
     toast('결과 카드 이미지를 저장했습니다.');
   },'image/png');
+}
+
+/* ── 초등 고학년(ELEMENTARY 40) 결과 카드 ── */
+function drawElemCard(name,partName){
+  const x=RESULT;
+  const ranked=TYPES.map((t,i)=>({i,v:x.scores[i]})).filter(z=>z.v!==null).sort((a,b)=>b.v-a.v||a.i-b.i);
+  const main=x.full&&x.lead.length?TYPES.indexOf(x.lead[0]):(ranked.length?ranked[0].i:0);
+  const secondary=ranked.find(z=>z.i!==main)||null;
+  const complex=[main,secondary?secondary.i:-1].filter(i=>i>=0).map(i=>TYPES[i]).join('');
+  const p=ELEM_PROFILE[main],gd=ELEM_GUIDE[TYPES[main]];
+  const W=1080,H=1560,pad=68;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext('2d');
+  const KR="'FPCore','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif";
+  const SERIF="Georgia,'Times New Roman',serif";
+  const NAVY="#152E44",IVORY="#F6F3EC",GOLD="#B8985E",GOLD2="#D9C49A",MUTED="#6A7883";
+
+  g.fillStyle=IVORY;g.fillRect(0,0,W,H);
+  const hg=g.createLinearGradient(0,0,W,470);hg.addColorStop(0,'#1B3853');hg.addColorStop(1,'#102636');
+  g.fillStyle=hg;g.fillRect(0,0,W,470);
+  g.fillStyle=GOLD;g.fillRect(0,467,W,3);
+
+  g.fillStyle=GOLD2;g.font=`600 17px ${SERIF}`;
+  try{g.letterSpacing="3.2px";}catch(e){}
+  g.fillText("FUTUREPREP / HUMAN DEVELOPMENT",pad,72);
+  try{g.letterSpacing="0px";}catch(e){}
+  g.fillStyle="rgba(217,196,154,.85)";g.font=`italic 24px ${SERIF}`;
+  g.fillText("IPRES Behavioral Profile · ELEMENTARY 40",pad,112);
+
+  g.fillStyle="#FFF9EC";g.font=`700 36px ${KR}`;
+  g.fillText(name+" 님",pad,178);
+  if(partName){g.fillStyle="#9FB1BE";g.font=`500 20px ${KR}`;g.fillText(partName,pad,210);}
+
+  g.fillStyle="#FFF9EC";g.font=`600 132px ${SERIF}`;
+  g.fillText(TYPES[main],pad-4,382);
+  const lw=g.measureText(TYPES[main]).width;
+  const tx=pad+lw+26;
+  g.fillStyle="#FFF9EC";g.font=`800 40px ${KR}`;
+  g.fillText(p[0],tx,308);
+  g.fillStyle=GOLD2;g.font=`500 18px ${KR}`;
+  g.fillText("ELEMENTARY 40 · "+p[1],tx,340);
+  g.fillStyle="#CBD8E1";g.font=`500 18px ${KR}`;
+  g.fillText(`복합유형 ${complex}${secondary?'  ·  보조 '+TYPES[secondary.i]+' '+fmt(secondary.v)+'점':''}`,tx,372);
+
+  g.strokeStyle="rgba(217,196,154,.3)";g.lineWidth=1;
+  g.beginPath();g.moveTo(pad,410);g.lineTo(W-pad,410);g.stroke();
+  g.fillStyle="#F1ECE1";g.font=`500 24px ${KR}`;
+  wrap(g,"“"+p[5]+"”",pad,446,W-pad*2,32,2);
+
+  g.fillStyle=NAVY;g.font=`800 26px ${KR}`;
+  g.fillText("① 그래프 · 네 가지 행동 자원 (20~100점)",pad,548);
+  paintGraph(g,x,pad+34,590,W-pad*2-120,250,KR);
+
+  const sec=(num,title,text,y)=>{
+    g.fillStyle=NAVY;g.font=`800 24px ${KR}`;
+    g.fillText(num+" "+title,pad,y);
+    g.fillStyle="#33454F";g.font=`500 18px ${KR}`;
+    const end=wrap(g,text,pad,y+34,W-pad*2,28,3);
+    return end;
+  };
+  let y=930;
+  y=sec('②','학습 스타일',gd.learn,y)+54;
+  y=sec('③','모둠활동 · 친구관계',gd.group,y)+54;
+  y=sec('④','부모님 · 선생님과의 소통 팁',gd.talk,y)+34;
+
+  /* 함께 보기 안내 상자 */
+  const boxY=Math.min(y+8,H-236),boxH=132;
+  roundRect(g,pad,boxY,W-pad*2,boxH,16);
+  g.fillStyle="#FBF5E9";g.fill();g.strokeStyle="#EBDCBE";g.lineWidth=1.2;g.stroke();
+  g.fillStyle="#8A6C33";g.font=`700 15px ${KR}`;
+  g.fillText("함께 보기",pad+22,boxY+32);
+  g.fillStyle="#3E3421";g.font=`500 17px ${KR}`;
+  const b1=wrap(g,"아이와 함께 결과를 보며 '너는 어떤 방식이 편해?'라고 물어보면 이야기가 더 잘 열립니다.",pad+22,boxY+60,W-pad*2-44,26,2);
+  g.fillStyle="#7A7060";g.font=`400 14px ${KR}`;
+  wrap(g,"보호자 안내 · 이 결과는 아이를 평가하는 점수가 아니라, 아이가 편하게 지낼 수 있는 방법을 찾는 참고 자료입니다.",pad+22,b1+34,W-pad*2-44,22,2);
+
+  const fy=H-84;
+  g.strokeStyle="#DED6C6";g.lineWidth=1.4;
+  g.beginPath();g.moveTo(pad,fy);g.lineTo(W-pad,fy);g.stroke();
+  g.fillStyle="#7C8790";g.font=`500 16px ${KR}`;
+  g.fillText("FuturePrep · IPRES Behavioral Profile · ELEMENTARY 40 v1.0",pad,fy+32);
+  g.fillStyle="#9A9384";g.font=`400 15px ${KR}`;
+  g.fillText("교육용 자기성찰 도구 · futureprep.kr",pad,fy+58);
+  g.textAlign="right";g.fillStyle=GOLD;g.font=`600 15px ${SERIF}`;
+  g.fillText(new Date().toLocaleDateString('ko-KR'),W-pad,fy+32);g.textAlign="left";
+
+  saveCanvas(cv,name,'IPRES_초등_행동유형_결과');
 }
 function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function wrap(g,text,x,y,maxW,lh,maxLines){

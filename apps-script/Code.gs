@@ -1,6 +1,7 @@
 /**
- * FuturePrep · IPRES Behavioral Profile · CORE 80 (v4.1) — 구글 시트 집계용 Apps Script
- * 범용(청소년·성인) 검사 — https://grace0717.github.io/futureprep-disc/
+ * FuturePrep · IPRES Behavioral Profile (v4.2) — 구글 시트 집계용 Apps Script
+ * 대상 3종 — 초등 고학년(40문항) · 청소년(80문항) · 성인(80문항)
+ * https://grace0717.github.io/futureprep-disc/
  *
  * 사용 순서
  *  1. script.google.com → 기존 프로젝트 열기 → 이 파일 전체를 붙여 넣기(덮어쓰기)
@@ -10,6 +11,7 @@
  */
 
 const VERSION = "CORE 80 · v4.0";
+const ELEM_VERSION = "ELEMENTARY 40 · v1.0";
 const TYPES = ["D","I","S","C"];
 /* 80문항 — 종이 검사지 1~80번 순서 그대로 [유형, 문항] */
 const ITEM_DEF = [
@@ -94,6 +96,49 @@ const ITEM_DEF = [
 ["C","나는 불편한 것이 있을 때 충분히 따져보고 개선하고자 노력한다."],
 ["C","나는 반복되는 일상은 지루하며 변화가 많은 삶의 형태를 좋아한다."]
 ];
+/* 초등 고학년(4~6학년) 40문항 — D/I/S/C 각 10문항, 4단계 × 10문항, 쉬운 말 */
+const ITEM_DEF_ELEM=[
+["D","모둠활동에서 먼저 '이렇게 해 보자' 하고 말하는 편이다."],
+["I","쉬는 시간에 친구들과 이야기하는 게 가장 재미있다."],
+["S","친구가 속상해할 때 조용히 이야기를 들어 준다."],
+["C","숙제를 시작하기 전에 무엇부터 할지 순서를 정한다."],
+["I","처음 만난 친구에게도 먼저 말을 건다."],
+["S","친구가 싫어하는 일은 참고 맞춰 주는 편이다."],
+["C","물건을 제자리에 두는 규칙을 스스로 정해서 지킨다."],
+["D","놀이나 경기에서는 이기고 싶어서 끝까지 열심히 한다."],
+["S","같은 짝과 오래 함께 공부하는 것이 편하다."],
+["I","우리 반에서 재미있는 이야기로 친구들을 웃긴 적이 많다."],
+["C","규칙이 왜 있는지 궁금해서 선생님이나 친구에게 물어본다."],
+["D","친구가 놀이 규칙을 자꾸 바꾸면 '그건 안 된다'고 말한다."],
+["S","내가 하고 싶은 것보다 친구가 하고 싶은 것을 먼저 골라 준다."],
+["C","문제를 다 풀고 나서 틀린 곳이 없는지 다시 확인한다."],
+["I","칭찬을 들으면 더 신나서 열심히 하게 된다."],
+["D","무엇을 할지 정할 때 오래 고민하지 않고 빨리 정한다."],
+["C","계획을 세우면 그 계획대로 하려고 애쓴다."],
+["I","여러 친구와 어울려 노는 것이 한 명과 노는 것보다 좋다."],
+["S","친구가 곤란할 때 말없이 옆에서 도와준다."],
+["D","내가 하고 싶은 일이 있으면 친구에게 먼저 물어보지 않고 시작한다."],
+["C","설명을 들을 때 '왜 그런지' 자꾸 생각해 본다."],
+["D","발표할 때 앞에 나가서 말하는 것이 어렵지 않다."],
+["S","화가 나도 소리를 지르지 않고 참는 편이다."],
+["I","이야기할 때 손짓과 표정을 크게 써서 재미있게 말한다."],
+["C","시험 전날에는 준비물과 공부한 것을 한 번 더 확인한다."],
+["D","모둠에서 의견이 갈리면 내가 정하는 게 빨리 끝나서 좋다."],
+["S","친구가 부탁하면 하기 싫어도 들어주는 편이다."],
+["I","새로 나온 놀이나 게임이 있으면 먼저 해 보고 싶다."],
+["C","친구가 숙제를 대충 해 오면 다시 하자고 말하는 편이다."],
+["S","쉬는 시간에 조용히 책을 읽거나 만드는 활동이 좋다."],
+["D","해야 할 일이 있으면 쉬지 않고 끝까지 해낸다."],
+["I","우리 반 행사나 발표를 재미있게 꾸미는 것을 잘한다."],
+["C","물건을 살 때 가격과 쓰임을 꼼꼼히 비교한다."],
+["S","친구 사이에 다툼이 있으면 중간에서 말리는 편이다."],
+["D","내 물건을 함부로 쓰는 친구에게 그 자리에서 이야기한다."],
+["I","친구들 앞에서 노래하거나 춤추는 것이 즐겁다."],
+["S","가족이나 선생님이 하라는 일은 말없이 잘 따른다."],
+["C","정리 정돈이 안 되어 있으면 마음이 불편해서 정리한다."],
+["D","친구보다 내가 하고 싶은 놀이를 먼저 하자고 말한다."],
+["I","하고 싶은 것이 생기면 그날 바로 해 버린다."]
+];
 const PROFILE = [
   ['결단과 실행','목표 설정, 자기주장, 신속한 결정','결론과 선택지를 먼저 제시하기','속도를 높이다 다른 의견을 놓칠 수 있는지 점검하기','결정 전에 한 사람의 의견을 더 듣기','저는 이 방향을 제안합니다. 다른 의견도 듣고 싶습니다.'],
   ['표현과 연결','아이디어 공유, 관계 시작, 참여 촉진','대화의 목적을 알리고 생각을 나누기','대화가 실행 약속 없이 끝나는지 점검하기','대화 끝에 다음 행동과 기한을 정하기','좋은 생각입니다. 다음에 무엇을 하면 좋을까요?'],
@@ -102,7 +147,7 @@ const PROFILE = [
 ];
 const CHOICES = ['전혀 그렇지 않다','그렇지 않은 편이다','어느 쪽도 아니다','그런 편이다','매우 그렇다','판단하기 어렵다'];
 const POLICY = 'FP-PILOT-2026-12-v1';
-const WEB_TRACKS = ['청소년','성인'];
+const WEB_TRACKS = ['초등 고학년','청소년','성인'];
 /*
  * LEGACY_PARTS — 예전 링크·포스터로 들어온 응답도 저장되게 남겨 둡니다.
  *   · old4 : 범용 개편 1차의 4트랙(고등학생·청소년 / 대학생·청년 / 직장인·일반 성인 / 공동체·교회·단체)
@@ -110,7 +155,7 @@ const WEB_TRACKS = ['청소년','성인'];
  */
 const LEGACY_PARTS = ['고등학생 · 청소년','대학생 · 청년','직장인 · 일반 성인','공동체 · 교회 · 단체','2부 찬양대','챔버','기타·스태프'];
 const TRACK_AUDIENCE = {
-  '청소년':'teen', '성인':'adult',
+  '초등 고학년':'elementary', '청소년':'teen', '성인':'adult',
   /* 예전 4트랙 값 호환 */
   '고등학생 · 청소년':'teen', '대학생 · 청년':'youth', '직장인 · 일반 성인':'adult', '공동체 · 교회 · 단체':'group'
 };
@@ -118,16 +163,21 @@ const SHEET_RESP = '응답';
 const SHEET_HEAD = ['ID','제출','행사','버전','별칭','소속','대상','응답JSON','점수JSON','만료','동의버전','연구동의','연구철회코드'];
 
 function items_(){return ITEM_DEF.map(([t,text],i)=>({t:TYPES.indexOf(t),id:t+String(i+1).padStart(2,'0'),text}));}
+function itemsElem_(){return ITEM_DEF_ELEM.map(([t,text],i)=>({t:TYPES.indexOf(t),id:t+String(i+1).padStart(2,'0'),text}));}
+/* 응답 길이로 문항 묶음을 고릅니다 — 40: 초등 고학년, 80: 청소년·성인 */
+function setOf_(a){return Array.isArray(a)&&a.length===40?itemsElem_():items_();}
+function score_(a){return scoreWith_(a,setOf_(a));}
 /* 1~5점 합을 20문항 기준(20~100점)으로 환산. 0(판단하기 어렵다)은 그 유형 계산에서 제외 */
-function score_(a){
-  if(!Array.isArray(a)||a.length!==80||a.some(v=>!Number.isInteger(v)||v<0||v>5))throw Error('응답 형식 오류');
+function scoreWith_(a,items){
+  if(!Array.isArray(a)||a.length!==items.length||a.some(v=>!Number.isInteger(v)||v<0||v>5))throw Error('응답 형식 오류');
+  const per=items.length/4;
   let sum=[0,0,0,0],n=[0,0,0,0];
-  items_().forEach((it,i)=>{if(a[i]>0){sum[it.t]+=a[i];n[it.t]++;}});
+  items.forEach((it,i)=>{if(a[i]>0){sum[it.t]+=a[i];n[it.t]++;}});
   let scores=sum.map((v,i)=>n[i]>0?Math.round(v/n[i]*20):null);
   let raw=sum.map((v,i)=>n[i]>0?v:null);
   let full=scores.every(v=>v!==null),max=full?Math.max(...scores):null;
   return {scores,raw,n,full,lead:full?TYPES.filter((t,i)=>scores[i]===max):[],
-    flags:[n.some(v=>v<20)?'판단 보류 응답 있음':'',[1,2,3,4,5].some(v=>a.filter(x=>x===v).length>=70)?'동일 선택 집중: 해석 참고':''].filter(Boolean)};
+    flags:[n.some(v=>v<per)?'판단 보류 응답 있음':'',[1,2,3,4,5].some(v=>a.filter(x=>x===v).length>=Math.ceil(a.length*0.875))?'동일 선택 집중: 해석 참고':''].filter(Boolean)};
 }
 
 /* ───────────────────────── 설치 ───────────────────────── */
@@ -233,10 +283,16 @@ function doPost(e){
     const id = String(p.id || '');
     if (!/^[a-f0-9]{48}$/.test(id)) throw Error('응답 ID 오류');
 
+    /* 문항 수와 대상이 맞는지 확인 — 초등 고학년 40문항, 청소년·성인 80문항 */
+    const ans = p.answers;
+    if (!Array.isArray(ans) || (ans.length !== 40 && ans.length !== 80)) throw Error('응답 문항 수 오류');
+    if ((audience === 'elementary') !== (ans.length === 40)) throw Error('대상과 문항 수가 맞지 않습니다. 화면을 새로고침해 주세요.');
+
     /* 점수는 서버에서 다시 계산합니다(클라이언트 값은 신뢰하지 않음). */
-    const x = score_(p.answers);
+    const x = score_(ans);
     const r = save_({
-      key, id, name, part, audience, answers: p.answers,
+      key, id, name, part, audience, answers: ans,
+      version: ans.length === 40 ? ELEM_VERSION : VERSION,
       days: Number(props.getProperty('WEB_DAYS') || 90),
       researchAllowed: String(props.getProperty('RESEARCH_ALLOWED') || 'YES').toUpperCase() === 'YES',
       research: p.research === true, withdrawPrefix: false, policy: p.policy
@@ -269,13 +325,13 @@ function save_(o){
     const now = new Date();
     const days = Math.min(Math.max(Number(o.days) || 90, 1), 90);
     r.appendRow([
-      id, now, o.key, VERSION, "'" + o.name, "'" + o.part, o.audience,
+      id, now, o.key, o.version || VERSION, "'" + o.name, "'" + o.part, o.audience,
       JSON.stringify(o.answers), JSON.stringify(score_(o.answers)),
       new Date(now.getTime() + days * 86400000), POLICY, opt ? 'YES' : 'NO', token
     ]);
     if (opt) {
       try {
-        research_().getSheetByName('연구').appendRow([token, VERSION, o.audience, JSON.stringify(o.answers), new Date(now.getTime() + 365 * 86400000), POLICY]);
+        research_().getSheetByName('연구').appendRow([token, o.version || VERSION, o.audience, JSON.stringify(o.answers), new Date(now.getTime() + 365 * 86400000), POLICY]);
       } catch (err) {
         r.getRange(r.getLastRow(), 12, 1, 2).setValues([['NO','']]);
         return {duplicate: false, withdraw: ''};
@@ -311,6 +367,18 @@ function selfTestPost(){
   if (!out.ok) throw Error('POST 실패: ' + out.error);
   if (out.scores[0] !== 100) throw Error('채점 불일치: ' + JSON.stringify(out.scores));
   purgeTestRows_('FP3_' + 'a'.repeat(48));
+
+  /* 초등 고학년 40문항 POST 점검 */
+  const elemAnswers = itemsElem_().map(x => x.t === 3 ? 5 : 1);
+  const res2 = doPost({postData: {contents: JSON.stringify({
+    key: 'SELFTEST', id: 'b'.repeat(48), version: ELEM_VERSION, policy: POLICY,
+    name: '초등테스트', track: '초등 고학년', org: '테스트초', part: '초등 고학년 · 테스트초',
+    consent: true, research: false, answers: elemAnswers
+  })}});
+  const out2 = JSON.parse(res2.getContent());
+  if (!out2.ok) throw Error('초등 POST 실패: ' + out2.error);
+  if (out2.scores[3] !== 100 || out2.lead.length !== 1 || out2.lead[0] !== 'C') throw Error('초등 채점 불일치: ' + JSON.stringify(out2.scores));
+  purgeTestRows_('FP3_' + 'b'.repeat(48));
   return 'PASS';
 }
 
@@ -333,5 +401,18 @@ function selfTest(){
   /* 0(판단하기 어렵다) 1개는 그 유형에서 제외하고 20문항 기준으로 환산 */
   let one = items_().map(x => x.t === 0 ? 5 : 3); one[0] = 0;
   eq(score_(one).scores[0], Math.round(95 / 19 * 20));
+  /* 초등 고학년 40문항 — D/I/S/C 각 10문항 */
+  eq(itemsElem_().length, 40);
+  eq(new Set(itemsElem_().map(x => x.text)).size, 40);
+  eq(itemsElem_().some(x => items_().some(y => y.text === x.text)), false);
+  eq(TYPES.map(t => itemsElem_().filter(x => TYPES[x.t] === t).length), [10,10,10,10]);
+  eq(score_(Array(40).fill(3)).scores, [60,60,60,60]);
+  for (let t = 0; t < 4; t++) eq(score_(itemsElem_().map(x => x.t === t ? 5 : 1)).lead, [TYPES[t]]);
+  eq(score_(itemsElem_().map(x => x.t === 0 ? 5 : 1)).scores[0], 100);
+  eq(score_(Array(40).fill(0)).scores, [null,null,null,null]);
+  let e1 = itemsElem_().map(x => x.t === 1 ? 4 : 3); e1[1] = 0;
+  eq(score_(e1).scores[1], Math.round(36 / 9 * 20));
+  let threw = false; try { score_(Array(41).fill(3)); } catch (e) { threw = true; }
+  eq(threw, true);
   return 'PASS';
 }
