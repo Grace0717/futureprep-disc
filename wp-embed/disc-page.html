@@ -418,7 +418,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
     <button class="group-card" type="button" data-part="초등 고학년" data-track="elementary">
       <div class="top"><span class="pill">ELEMENTARY 4–6</span><span class="pill gold">학습·친구</span></div>
       <span class="title">초등 고학년</span>
-      <span class="d">초등 4~6학년 · 쉬운 말 40문항 · 약 5~7분 · 학교·모둠활동·학습 성향</span>
+      <span class="d">초등 4~6학년 · 쉬운 말 40문항 · 약 5~7분 · 학교·모둠 활동·학습 성향</span>
       <span class="go">검사 시작하기 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
 
@@ -691,7 +691,7 @@ const PROFILE=[
 ["돌봄과 지속","꾸준한 협력, 안정적인 진행, 관계 조율","변경 사항을 미리 알리고 생각할 시간 주기","불편한 의견을 미루거나 부담을 혼자 지는지 점검하기","작은 요청이나 반대 의견을 한 문장으로 표현하기","함께하고 싶지만 이 부분은 조정이 필요합니다."],
 ["분별과 정교함","근거 비교, 기준 확인, 오류 점검","기대 기준과 필요한 정보를 구체적으로 나누기","확인을 반복하다 실행이 늦어지는지 점검하기","필수 기준을 정하고 작은 실행부터 시작하기","필수 조건은 확인했습니다. 우선 작은 단계부터 해보겠습니다."]
 ];
-/* 초등 고학년용 결과지 문구 — 학습 스타일 · 모둠활동/친구관계 · 부모님/선생님과의 소통 팁 */
+/* 초등 고학년용 결과지 문구 — 학습 스타일 · 모둠 활동/친구관계 · 부모님/선생님과의 소통 팁 */
 const ELEM_PROFILE=[
 ["결단과 실행","목표를 향해 먼저 움직이는 힘","","","","내가 정한 목표를 끝까지 해내는 힘이 있어요."],
 ["표현과 연결","사람과 분위기로 움직이는 힘","","","","사람들과 이야기하며 배우는 힘이 있어요."],
@@ -842,7 +842,7 @@ function applyTrackUI(){
   $('#dockTotal').textContent=total;
   $('#detailsFoot').innerHTML=elem?"최근 3개월의 평소 모습을 떠올리며 답해 주세요.<br>40문항 · 약 5~7분"
     :"최근 3개월의 평소 행동을 떠올리며 답해 주세요.<br>80문항 · 약 10~15분";
-  $('#quizDesc').innerHTML=elem?"최근 3개월, 학교·집·모둠활동에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 쉬운 말 40문항을 4단계(10문항씩)로 나누어 진행합니다."
+  $('#quizDesc').innerHTML=elem?"최근 3개월, 학교·집·모둠 활동에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 쉬운 말 40문항을 4단계(10문항씩)로 나누어 진행합니다."
     :"최근 3개월, 학교·가정·일터·모임에서 보인 <b>평소의 나</b>와 가까운 정도를 골라 주세요. 80문항을 8단계(10문항씩)로 나누어 진행합니다.";
   const bar=$('#stepsBar');
   bar.replaceChildren();
@@ -1239,7 +1239,7 @@ function coreBody(main,secondary,multi,others){
     </section>`;
 }
 
-/* ── 초등 고학년(ELEMENTARY 40) 결과 본문 — 학습 스타일 · 모둠활동/친구관계 · 부모님/선생님과의 소통 팁 ── */
+/* ── 초등 고학년(ELEMENTARY 40) 결과 본문 — 학습 스타일 · 모둠 활동/친구관계 · 부모님/선생님과의 소통 팁 ── */
 function elemBody(main,secondary,multi,others){
   const sec=secondary&&!multi?secondary.i:null;
   const rest=others.filter(i=>i!==sec);
@@ -1254,7 +1254,7 @@ function elemBody(main,secondary,multi,others){
       </div>
     </section>`;
   return block('②','학습 스타일','어떤 방식으로 배울 때 편하고 오래 기억하는지 봅니다. 숙제·시험 준비에 바로 써 볼 수 있어요.','learn')
-    + block('③','모둠활동 · 친구관계','모둠활동과 친구 사이에서 내가 편하게 잘하는 역할입니다.','group')
+    + block('③','모둠 활동 · 친구관계','모둠 활동과 친구 사이에서 내가 편하게 잘하는 역할입니다.','group')
     + block('④','부모님 · 선생님과의 소통 팁','가까운 어른이 어떤 말과 방식으로 도와주면 힘이 나는지 정리했습니다.','talk')
     + `<section class="r-card">
       <h3>보호자 · 선생님께</h3>
@@ -1520,7 +1520,7 @@ function drawElemCard(name,partName){
   };
   let y=930;
   y=sec('②','학습 스타일',gd.learn,y)+54;
-  y=sec('③','모둠활동 · 친구관계',gd.group,y)+54;
+  y=sec('③','모둠 활동 · 친구관계',gd.group,y)+54;
   y=sec('④','부모님 · 선생님과의 소통 팁',gd.talk,y)+34;
 
   /* 함께 보기 안내 상자 */
