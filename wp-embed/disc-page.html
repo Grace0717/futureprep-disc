@@ -233,6 +233,35 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
   box-shadow:0 16px 30px -18px rgba(0,0,0,.7);transition:opacity .25s,transform .25s;max-width:calc(100% - 40px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ══════════ 결과 카드 저장 모달 (모바일·인앱 브라우저에서 길게 눌러 저장) ══════════ */
+.cardmodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(14,34,51,.68);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.cardmodal.open{display:flex}
+.cardmodal-box{position:relative;width:100%;max-width:420px;max-height:calc(100% - 8px);overflow:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:20px;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 30px 60px -24px rgba(0,0,0,.65)}
+.cardmodal-box h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--navy)}
+.cardmodal-box p{margin:7px 0 0;font-size:13.5px;line-height:1.6;color:#33454F;word-break:keep-all}
+.cardmodal-box p b{color:var(--navy);font-weight:800}
+.cardmodal-box .note{font-size:11.5px;line-height:1.55;color:#7C8790}
+.cardmodal-img{margin:13px 0 0;display:flex;justify-content:center;background:#F1ECE1;border:1px solid var(--line-soft);border-radius:14px;padding:8px}
+.cardmodal-img img{max-width:100%;max-height:54vh;width:auto;height:auto;border-radius:8px;
+  box-shadow:0 10px 24px -18px rgba(21,46,68,.55);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;-webkit-user-drag:auto}
+.cardmodal-btns{display:grid;gap:9px;margin-top:13px}
+.cardmodal-btns .btn{padding:13px 16px;font-size:14.5px}
+.cardmodal-btns a.btn{text-decoration:none}
+.cardmodal.framed{align-items:flex-end;padding-top:0}
+.cardmodal.framed .cardmodal-box{display:flex;flex-direction:column;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.cardmodal.framed .cardmodal-box h2{font-size:15.5px;order:1}
+.cardmodal.framed .cardmodal-box p{font-size:12.5px;line-height:1.5;margin-top:4px;order:2}
+.cardmodal.framed .cardmodal-img{margin-top:8px;padding:5px;order:3}
+.cardmodal.framed .cardmodal-img img{max-height:24vh}
+.cardmodal.framed .cardmodal-btns{grid-template-columns:auto 1fr;margin-top:8px;gap:8px;order:4}
+.cardmodal.framed .cardmodal-box .note{font-size:10.5px;line-height:1.45;margin-top:6px;order:5}
+.cardmodal.framed .cardmodal-btns .btn{padding:11px 14px;font-size:13.5px}
+.cardmodal.framed .cardmodal-btns .btn-ghost{white-space:nowrap}
+@media (max-width:400px){.cardmodal{padding:10px}.cardmodal-box{padding:16px 14px calc(16px + env(safe-area-inset-bottom))}}
+
 
 /* ══════════ CORE 80 · 결과지 4종 ══════════ */
 .linewrap{margin:8px 0 16px;background:#FFFDF8;border:1px solid var(--line-soft);border-radius:14px;padding:10px 8px 4px}
@@ -360,7 +389,7 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
   @page{size:A4;margin:13mm}
   body{background:#fff;background-image:none;font-size:10.5pt}
   body::before{display:none}
-  .qbar,.dock,.toast,.actions,.reset,.send{display:none!important}
+  .qbar,.dock,.toast,.actions,.reset,.send,.cardmodal{display:none!important}
   .wrap{max-width:none;padding:0}
   #result{padding:0}
   .r-hero{box-shadow:none;border-radius:0;padding:9mm 8mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -553,6 +582,20 @@ input[type=text]:focus{outline:none;border-color:var(--navy-soft);box-shadow:0 0
 <main id="result" class="screen"></main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════ 결과 카드 저장 모달 (모바일·인앱 브라우저) ══════════ -->
+<div class="cardmodal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" aria-hidden="true">
+  <div class="cardmodal-box" role="document">
+    <h2 id="cardModalTitle">결과 카드 이미지 저장</h2>
+    <p>아래 이미지를 길게 눌러 <b>'사진 앱에 저장'</b> 또는 <b>'이미지 저장'</b>을 선택해 주세요.</p>
+    <div class="cardmodal-img"><img id="cardModalImg" alt="DISC 결과 카드" style="-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;max-width:100%"></div>
+    <p class="note">카카오톡 등 앱 안에서는 자동 다운로드가 제한됩니다. 저장 메뉴가 안 보이면 화면을 캡처하거나 다른 브라우저로 열어 주세요.</p>
+    <div class="cardmodal-btns">
+      <a class="btn btn-ghost" id="cardModalDl" download>파일로 다운로드 시도</a>
+      <button class="btn btn-primary" id="cardModalClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -1447,17 +1490,97 @@ function paintGraph(g,x,gx,gy,gw,gh,KR){
   });
 }
 
+/* ── 결과 카드 저장 모달 (모바일·인앱 브라우저에서 길게 눌러 저장) ── */
+let cardModalObjUrl='', cardModalPrevOverflow='';
+function showCardSaveModal(dataUrl,blob,filename){
+  const modal=$('#cardModal'); if(!modal)return;
+  const img=$('#cardModalImg'), dl=$('#cardModalDl');
+  if(cardModalObjUrl){URL.revokeObjectURL(cardModalObjUrl);cardModalObjUrl='';}
+  if(img) img.src=dataUrl||(blob?URL.createObjectURL(blob):'');
+  if(dl){
+    dl.setAttribute('download',filename);
+    if(blob){cardModalObjUrl=URL.createObjectURL(blob);dl.href=cardModalObjUrl;}
+    else dl.href=dataUrl||'#';
+  }
+  cardModalPrevOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  const framed=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+  modal.classList.toggle('framed',framed);
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  const btn=$('#cardModalClose');
+  if(btn) setTimeout(()=>{try{btn.focus({preventScroll:true});}catch(e){}},40);
+}
+function closeCardSaveModal(){
+  const modal=$('#cardModal'); if(!modal||!modal.classList.contains('open'))return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow=cardModalPrevOverflow||'';
+  if(cardModalObjUrl){URL.revokeObjectURL(cardModalObjUrl);cardModalObjUrl='';}
+  const img=$('#cardModalImg'); if(img) img.removeAttribute('src');
+  const dl=$('#cardModalDl'); if(dl) dl.removeAttribute('href');
+  const btn=$('#savePng');
+  if(btn) setTimeout(()=>{try{btn.focus({preventScroll:true});}catch(e){}},40);
+}
+(function(){
+  const modal=$('#cardModal'); if(!modal)return;
+  modal.addEventListener('click',e=>{if(e.target===modal)closeCardSaveModal();});
+  const close=$('#cardModalClose'); if(close) close.addEventListener('click',closeCardSaveModal);
+  document.addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='Esc')&&modal.classList.contains('open'))closeCardSaveModal();});
+})();
+
 function saveCanvas(cv,name,prefix){
-  cv.toBlob(b=>{
-    if(!b){toast('이미지 저장에 실패했습니다. 화면을 캡처해 주세요.');return;}
-    const url=URL.createObjectURL(b);
-    const a=document.createElement('a');
-    const safe=(name||'참가자').replace(/[\\/:*?"<>|]/g,'_').slice(0,30);
-    a.href=url;a.download=`${prefix}_${safe}.png`;
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),4000);
-    toast('결과 카드 이미지를 저장했습니다.');
-  },'image/png');
+  const safe=(name||'참가자').replace(/[\\/:*?"<>|]/g,'_').slice(0,30);
+  const filename=`${prefix}_${safe}.png`;
+  const ua=navigator.userAgent||'';
+  const isInApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps|Twitter/i.test(ua);
+  const isMobile=/iPhone|iPad|iPod|Android/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/i.test(ua));
+  const isFramed=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+  let finished=false;
+  const finish=(blob,dataUrl)=>{
+    if(finished)return; finished=true;
+    if(!blob&&!dataUrl){toast('이미지 저장에 실패했습니다. 화면을 캡처해 주세요.');return;}
+    /* 데스크톱 일반 브라우저: 기존처럼 바로 다운로드 */
+    if(!isMobile&&!isInApp){
+      const href=blob?URL.createObjectURL(blob):dataUrl;
+      const a=document.createElement('a');
+      a.href=href;a.download=filename;
+      document.body.appendChild(a);a.click();a.remove();
+      if(blob) setTimeout(()=>URL.revokeObjectURL(href),4000);
+      toast('결과 카드 이미지 다운로드를 시작했습니다. 저장되지 않으면 화면을 캡처해 주세요.');
+      return;
+    }
+    /* 모바일·인앱 브라우저: 공유 시트가 되면 공유, 아니면 길게 눌러 저장 모달 */
+    const toDataUrl=cb=>{
+      if(dataUrl){cb(dataUrl);return;}
+      if(!blob){cb('');return;}
+      try{
+        const fr=new FileReader();
+        fr.onload=()=>cb(typeof fr.result==='string'?fr.result:'');
+        fr.onerror=()=>cb('');
+        fr.readAsDataURL(blob);
+      }catch(e){cb('');}
+    };
+    const openModal=()=>toDataUrl(url=>showCardSaveModal(url,blob,filename));
+    if(!isInApp&&!isFramed&&blob&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&typeof File==='function'){
+      try{
+        const file=new File([blob],filename,{type:'image/png'});
+        if(navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:filename}).then(
+            ()=>{toast('결과 카드를 공유·저장했습니다.');},
+            err=>{if(err&&err.name==='AbortError')return;openModal();}
+          );
+          return;
+        }
+      }catch(e){}
+    }
+    openModal();
+  };
+  const viaDataUrl=()=>{let url='';try{url=cv.toDataURL('image/png');}catch(e){}finish(null,url);};
+  try{
+    if(cv.toBlob) cv.toBlob(b=>{if(b)finish(b,null);else viaDataUrl();},'image/png');
+    else viaDataUrl();
+  }catch(e){viaDataUrl();}
 }
 
 /* ── 초등 고학년(ELEMENTARY 40) 결과 카드 ── */
